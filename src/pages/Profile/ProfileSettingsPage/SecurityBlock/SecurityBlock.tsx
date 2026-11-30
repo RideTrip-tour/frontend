@@ -1,7 +1,13 @@
 import { AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
-import { ChangePasswordModal, ChangeEmailModal, EmailChangeSentModal } from '@/components/auth';
+import {
+  ChangePasswordModal,
+  ChangeEmailModal,
+  EmailChangeSentModal,
+  PasswordResetSuccessModal,
+} from '@/components/auth';
 import { getAuthApiErrorMessage } from '@/features/auth/lib/getAuthApiErrorMessage';
 import { updateMyProfileRequest } from '@/services/profileService';
 import { changePasswordRequest, requestChangeEmailRequest } from '@/services/usersService';
@@ -17,6 +23,7 @@ import style from './securityblock.module.scss';
 import './variables.css';
 
 function SecurityBlock() {
+  const navigate = useNavigate();
   const email = useProfileStore((s) => s.userEmail);
   const phone = useProfileStore((s) => s.userPhone);
   const setEmail = useProfileStore((s) => s.setUserEmail);
@@ -25,7 +32,7 @@ function SecurityBlock() {
   const [isPhoneModalOpen, setIsPhoneModalOpen] = useState(false);
   const [phoneLoading, setPhoneLoading] = useState(false);
   const [phoneError, setPhoneError] = useState('');
-  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [passwordModal, setPasswordModal] = useState<'change' | 'success' | null>(null);
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [passwordError, setPasswordError] = useState('');
   const [isEmailChangeModalOpen, setIsEmailChangeModalOpen] = useState(false);
@@ -68,7 +75,7 @@ function SecurityBlock() {
     setPasswordLoading(true);
     try {
       await changePasswordRequest(data);
-      setIsPasswordModalOpen(false);
+      setPasswordModal((current) => (current === 'change' ? 'success' : current));
     } catch (err) {
       setPasswordError(getAuthApiErrorMessage(err));
     } finally {
@@ -140,7 +147,10 @@ function SecurityBlock() {
               label="Пароль"
               value={password}
               actionText="Изменить"
-              onAction={() => setIsPasswordModalOpen(true)}
+              onAction={() => {
+                setPasswordError('');
+                setPasswordModal('change');
+              }}
             />
           </div>
           <Divider />
@@ -177,13 +187,21 @@ function SecurityBlock() {
         onSubmit={handleChangePhone}
       />
 
-      <AnimatePresence>
-        {isPasswordModalOpen && (
+      <AnimatePresence mode="wait">
+        {passwordModal === 'change' && (
           <ChangePasswordModal
+            key="change"
             isLoading={passwordLoading}
             serverError={passwordError}
-            onClose={() => setIsPasswordModalOpen(false)}
+            onClose={() => setPasswordModal(null)}
             onSubmit={handleChangePassword}
+          />
+        )}
+        {passwordModal === 'success' && (
+          <PasswordResetSuccessModal
+            key="success"
+            onClose={() => setPasswordModal(null)}
+            onGoToCabinet={() => void navigate('/profile')}
           />
         )}
       </AnimatePresence>
