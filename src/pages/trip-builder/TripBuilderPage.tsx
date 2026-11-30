@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { useLayoutEffect } from 'react';
+import { useLocation, useNavigationType } from 'react-router';
 
 import { findTour, toConstructorPackage } from '@/entities/tour';
 import type { ReadyTourPreset } from '@/widgets/ready-tours/model';
@@ -14,14 +14,15 @@ function TripBuilderPage() {
   const applyReadyTour = useConstructor((state) => state.applyReadyTour);
   const applyTourPackage = useConstructor((state) => state.applyTourPackage);
   const { hash, state } = useLocation();
+  const navigationType = useNavigationType();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (hash === '#all-ready-tours') {
       document.getElementById('all-ready-tours')?.scrollIntoView();
-    } else if (state?.fromTour) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (state?.fromTour || (navigationType === 'PUSH' && !hash && state === null)) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
-  }, [hash, state]);
+  }, [hash, state, navigationType]);
 
   function applyPreset(preset: ReadyTourPreset) {
     const tour = findTour(preset.tourId);
