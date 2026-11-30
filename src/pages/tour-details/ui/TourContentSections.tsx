@@ -148,6 +148,11 @@ export function ResortTrailSection({ resort }: Readonly<{ resort: Resort }>) {
   );
 }
 
+function formatFacilityValue(value: number | boolean): number | string {
+  if (typeof value === 'number') return value;
+  return value ? 'есть' : 'нет';
+}
+
 export function ResortInfrastructureSection({ resort }: Readonly<{ resort: Resort }>) {
   const { details } = resort;
   const facilities = [
@@ -167,14 +172,15 @@ export function ResortInfrastructureSection({ resort }: Readonly<{ resort: Resor
       className={styles.section}
     >
       <ul className={styles.facilities}>
-        {facilities
-          .filter(({ value }) => value != null)
-          .map(({ icon, label, value }) => (
+        {facilities.map(({ icon, label, value }) => {
+          if (value == null) return null;
+          return (
             <li key={icon}>
               <ResortDetailsIcon name={icon} />
-              {label} — {typeof value === 'boolean' ? (value ? 'есть' : 'нет') : value}
+              {label} — {formatFacilityValue(value)}
             </li>
-          ))}
+          );
+        })}
       </ul>
       <Tags
         title="Доступность"

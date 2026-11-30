@@ -37,6 +37,12 @@ function flightNote(leg: TripPlanFlightLeg | undefined, fallbackDate: Date | nul
     .join(' • ');
 }
 
+function servicePriceLabel(amount: number | null, includedInTour: boolean, prefix = ''): string {
+  if (includedInTour) return 'Включено в тур';
+  if (amount === null) return 'Уточняется';
+  return `${prefix}${price(amount)}`;
+}
+
 function getAccommodationPriceNote(
   accommodation: ConstructorState['accommodation'],
   selectedOffer: TripPlanAccommodationOffer | null,
@@ -86,12 +92,7 @@ export function buildTicketsSection(
       },
       {
         label: 'Стоимость',
-        value:
-          trip.tourPackage && trip.fromCity
-            ? 'Включено в тур'
-            : ticketPrice === null
-              ? 'Уточняется'
-              : price(ticketPrice),
+        value: servicePriceLabel(ticketPrice, Boolean(trip.tourPackage && trip.fromCity)),
         note: !trip.tourPackage && guests.priceLabel ? `За ${guests.priceLabel}` : undefined,
       },
     ],
@@ -122,6 +123,7 @@ export function buildAccommodationSection(
   perPersonHotelPrice: number | null,
 ): TripPlanServiceData {
   const hotelDetails = selectedOffer ?? trip.accommodation;
+  const hotelIncludedInTour = Boolean(trip.tourPackage && hotelDetails);
   return {
     fields: [
       {
@@ -143,22 +145,16 @@ export function buildAccommodationSection(
       },
       {
         label: 'Стоимость',
-        value:
-          trip.tourPackage && hotelDetails
-            ? 'Включено в тур'
-            : perPersonHotelPrice === null
-              ? 'Уточняется'
-              : `от ${price(perPersonHotelPrice)}`,
-        note:
-          trip.tourPackage && hotelDetails
-            ? undefined
-            : getAccommodationPriceNote(
-                trip.accommodation,
-                selectedOffer,
-                details,
-                perPersonHotelPrice,
-                guests.count,
-              ),
+        value: servicePriceLabel(perPersonHotelPrice, hotelIncludedInTour, 'от '),
+        note: hotelIncludedInTour
+          ? undefined
+          : getAccommodationPriceNote(
+              trip.accommodation,
+              selectedOffer,
+              details,
+              perPersonHotelPrice,
+              guests.count,
+            ),
       },
     ],
     amenities: selectedOffer?.amenities,
@@ -234,12 +230,7 @@ export function buildTransferSection(
       },
       {
         label: 'Стоимость',
-        value:
-          trip.tourPackage && airportTransfer
-            ? 'Включено в тур'
-            : transferRate !== null
-              ? `от ${price(transferRate)}`
-              : 'Уточняется',
+        value: servicePriceLabel(transferRate, Boolean(trip.tourPackage && airportTransfer), 'от '),
         note: transferRate !== null ? 'За человека' : undefined,
       },
     ],
