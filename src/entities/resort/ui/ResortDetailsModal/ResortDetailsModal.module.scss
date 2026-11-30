@@ -32,8 +32,8 @@
   cursor: pointer;
 
   svg {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
 
   &:hover {
@@ -141,6 +141,11 @@
 
 .elevation {
   margin-top: 16px;
+
+  .infoIcon {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .prices {

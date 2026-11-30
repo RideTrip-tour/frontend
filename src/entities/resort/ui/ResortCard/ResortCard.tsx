@@ -1,3 +1,4 @@
+import { Icon } from '@iconify/react';
 import clsx from 'clsx';
 import { useId } from 'react';
 
@@ -133,21 +134,12 @@ export function ResortCard({
           </span>
           {!isCompact && (
             <span className={styles.elevation}>
-              <svg
+              <Icon
+                icon="at-icons:arrow-double-vertical"
                 aria-hidden="true"
-                fill="none"
-                height="20"
-                viewBox="0 0 20 20"
-                width="20"
-              >
-                <path
-                  d="M10 2.5v15M6.5 6 10 2.5 13.5 6M6.5 14l3.5 3.5 3.5-3.5"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                />
-              </svg>
+                width={20}
+                height={20}
+              />
               Высота: {numberFormatter.format(resort.minElevation)} -{' '}
               {numberFormatter.format(resort.maxElevation)} м
             </span>

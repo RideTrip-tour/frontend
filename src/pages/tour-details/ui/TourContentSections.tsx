@@ -1,10 +1,12 @@
+import { Icon } from '@iconify/react';
 import type { ReactNode } from 'react';
 
-import { HotelIcon, MountainRoadIcon, PlainIcon, TaxiIcon } from '@/assets/icons/constructor';
+import { HotelIcon, MountainRoadIcon } from '@/assets/icons/constructor';
 import { ResortDetailsIcon, ResortTrailBreakdown, type Resort } from '@/entities/resort';
 import type { TourOverview } from '@/entities/tour/model/details';
 import type { TourReview } from '@/entities/tour/model/reviews';
 import { TripSection } from '@/entities/trip';
+import PlaneIcon from '@/shared/assets/icons/PlaneIcon.svg?react';
 import ReviewBigCard from '@/shared/ui/compose/ReviewBigCard';
 import { SkillsLevel } from '@/shared/ui/SkillsLevel';
 import ReviewSlider from '@/widgets/reviews/ui/ReviewSlider';
@@ -12,42 +14,12 @@ import ReviewSlider from '@/widgets/reviews/ui/ReviewSlider';
 import styles from './TourContentSections.module.scss';
 
 const includedIcons: Record<TourOverview['included'][number]['icon'], ReactNode> = {
-  flight: <PlainIcon />,
-  hotel: <HotelIcon />,
-  pass: <ResortDetailsIcon name="pass" />,
-  transfer: <TaxiIcon viewBox="0 0 54 54" />,
+  flight: <PlaneIcon aria-hidden="true" />,
+  hotel: <Icon icon="ri:hotel-fill" />,
+  pass: <Icon icon="f7:ticket-fill" />,
+  transfer: <Icon icon="boxicons:taxi-filled" />,
   rental: <ResortDetailsIcon name="rental" />,
 };
-
-function InfoIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path
-        fillRule="evenodd"
-        d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm1-14a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-2 3h2v6h-2z"
-      />
-    </svg>
-  );
-}
-
-function ReviewIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path
-        fillRule="evenodd"
-        d="M4 3h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-6 3V5a2 2 0 0 1 2-2Zm4 11 .6-2.8L15 4.9l2.1 2.2-6.3 6.3L8 14Zm5 .5h4v1.3h-4z"
-      />
-    </svg>
-  );
-}
 
 function Tags({ title, entries }: Readonly<{ title: string; entries?: readonly string[] }>) {
   if (!entries?.length) return null;
@@ -67,7 +39,7 @@ export function TourOverviewSection({ overview }: Readonly<{ overview: TourOverv
   return (
     <TripSection
       title="О туре"
-      icon={<InfoIcon />}
+      icon={<Icon icon="material-symbols:info-rounded" />}
       divider={false}
       className={styles.section}
     >
@@ -221,7 +193,7 @@ export function TourReviewsSection({ reviews }: Readonly<{ reviews?: readonly To
   return (
     <TripSection
       title="Отзывы"
-      icon={<ReviewIcon />}
+      icon={<Icon icon="material-symbols-light:rate-review-rounded" />}
       className={styles.section}
     >
       <ReviewSlider
