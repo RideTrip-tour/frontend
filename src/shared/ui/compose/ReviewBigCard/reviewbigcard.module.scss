@@ -1,5 +1,5 @@
 .card {
-  width: 592px;
+  width: min(592px, 100cqw);
   min-height: 280px;
   gap: 16px;
   padding: 20px 24px;
@@ -118,5 +118,41 @@
     font-weight: 400;
     line-height: 20px;
     letter-spacing: 0.24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    min-height: 0;
+    padding: 16px;
+
+    &__author {
+      gap: 12px;
+    }
+
+    &__avatar {
+      width: 56px;
+      height: 56px;
+    }
+
+    &__authorInfo {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    &__badge {
+      margin-bottom: 8px;
+    }
+
+    &__text {
+      line-height: 22px;
+    }
+
+    &__date {
+      width: auto;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+    }
   }
 }

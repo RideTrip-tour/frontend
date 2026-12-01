@@ -1,5 +1,5 @@
 .photoblock {
-  width: 1440px;
+  width: min(100%, 1440px);
   margin-inline: auto;
   margin-top: 203px;
   margin-bottom: 120px;
@@ -49,5 +49,58 @@
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+}
+
+@media (max-width: 1023px) {
+  .photoblock {
+    width: calc(100% - 32px);
+    margin-block: 96px 72px;
+
+    &__banner {
+      padding: clamp(96px, 13vw, 132px) 24px;
+      gap: 24px;
+      border-radius: var(--radius-32);
+    }
+
+    &__title {
+      font-size: clamp(32px, 4vw, 40px);
+      line-height: 1.25;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    &__cta {
+      max-width: 100%;
+
+      > button {
+        max-width: 100%;
+        min-height: 44px;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .photoblock {
+    margin-block: 64px;
+
+    &__banner {
+      min-height: clamp(300px, 80vw, 400px);
+      justify-content: flex-end;
+      gap: 16px;
+      padding: 24px 16px 28px;
+      border-radius: var(--radius-24);
+      background-image:
+        linear-gradient(180deg, transparent 28%, rgba(0, 0, 0, 0.54) 100%),
+        var(--photoblock-bg-image);
+      background-position: center top;
+    }
+
+    &__title {
+      font-size: clamp(28px, 7vw, 36px);
+      line-height: 1.2;
+    }
   }
 }

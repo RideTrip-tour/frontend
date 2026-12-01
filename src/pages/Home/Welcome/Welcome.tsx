@@ -35,11 +35,11 @@ function Welcome() {
   };
 
   return (
-    <div className={style.welcome}>
-      <div className={style.welcome__text}>
-        <div className={style.welcome__text_medium}>До поездки осталось</div>
-        <div className={style.welcome__text_large}>три шага</div>
-      </div>
+    <section className={style.welcome}>
+      <h1 className={style.welcome__text}>
+        <span className={style.welcome__text_medium}>До поездки осталось</span>{' '}
+        <span className={style.welcome__text_large}>три шага</span>
+      </h1>
       <div className={style.welcome__search}>
         <IconSelect
           options={locations}
@@ -82,7 +82,7 @@ function Welcome() {
           icon="material-symbols:arrow-forward-rounded"
         />
       </div>
-    </div>
+    </section>
   );
 }
 

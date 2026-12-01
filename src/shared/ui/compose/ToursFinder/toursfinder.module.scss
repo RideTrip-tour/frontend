@@ -74,3 +74,43 @@
     }
   }
 }
+
+@media (max-width: 767px) {
+  .toursFinder {
+    --select-option-min-height: 44px;
+    --select-option-gap: 4px;
+
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--radius-24);
+
+    .grid {
+      gap: 12px 16px;
+    }
+
+    .groupTitle {
+      font-size: var(--font-body-2-size);
+      line-height: var(--text-line-height-20);
+    }
+
+    &__button__btn {
+      height: auto;
+      min-height: 52px;
+      padding: 10px 12px;
+      gap: 8px;
+      font-size: var(--font-body-2-size);
+
+      svg {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .toursFinder .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

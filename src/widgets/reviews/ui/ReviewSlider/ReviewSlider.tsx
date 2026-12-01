@@ -20,7 +20,9 @@ const ReviewSlider = ({ windowWidth = 1440, className, items, onViewAll }: Revie
     <HorizontalCarousel
       items={items}
       windowWidth={windowWidth}
+      gap="clamp(12px, 2vw, 24px)"
       edgePadding={24}
+      scrollable
       className={rootClassName}
       renderControls={({ onPrevious, onNext, previousDisabled, nextDisabled }) => (
         <div className={style.reviewslider__controls}>

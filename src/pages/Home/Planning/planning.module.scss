@@ -26,6 +26,7 @@
   }
 
   &__title {
+    margin: 0;
     color: var(--Dark, #1a1a1a);
     font-family: Poppins, sans-serif;
     font-size: 40px;
@@ -43,5 +44,42 @@
     line-height: 24px;
     letter-spacing: 0.27px;
     text-align: center;
+  }
+}
+
+@media (max-width: 1023px) {
+  .planning {
+    &__content {
+      padding: 64px 16px 0;
+    }
+
+    &__header {
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .planning {
+    &__content {
+      padding-top: 48px;
+    }
+
+    &__header {
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    &__title {
+      font-size: clamp(28px, 7vw, 36px);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    &__text {
+      font-size: 16px;
+      line-height: 22px;
+    }
   }
 }

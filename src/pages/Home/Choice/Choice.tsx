@@ -4,12 +4,12 @@ import style from './choice.module.scss';
 
 function Choice() {
   return (
-    <div className={style.choice}>
+    <section className={style.choice}>
       <div className={style.choice__header}>
-        <div className={style.choice__title}>Собраться легко</div>
-        <div className={style.choice__subtitle}>
+        <h2 className={style.choice__title}>Собраться легко</h2>
+        <p className={style.choice__subtitle}>
           Проверим цены, покажем отели, расскажем что делать с трансфером
-        </div>
+        </p>
       </div>
 
       <div className={style.choice__content}>
@@ -35,6 +35,7 @@ function Choice() {
           src="/assets/images/imageBG.png"
           className={style.choice__photo}
           alt=""
+          loading="lazy"
         />
 
         <div className={style.choice__col}>
@@ -55,7 +56,7 @@ function Choice() {
           />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

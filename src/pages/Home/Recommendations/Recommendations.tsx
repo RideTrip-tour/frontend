@@ -123,12 +123,18 @@ export function Recommendations() {
   ];
 
   return (
-    <div className={style.recommendations}>
-      <div className={style.recommendations__title}>Итак, ваше путешествие</div>
-      <div className={style.recommendations__text}>
-        Если вы уже знаете чего хотите, мы покажем где можно это сделать.
-      </div>
-      <div className={style.recommendations__filters}>
+    <section className={style.recommendations}>
+      <header className={style.recommendations__header}>
+        <h2 className={style.recommendations__title}>Итак, ваше путешествие</h2>
+        <p className={style.recommendations__text}>
+          Если вы уже знаете чего хотите, мы покажем где можно это сделать.
+        </p>
+      </header>
+      <div
+        className={style.recommendations__filters}
+        role="group"
+        aria-label="Категории туров"
+      >
         <ToggleText
           name={'Все туры'}
           defaultOn
@@ -161,6 +167,6 @@ export function Recommendations() {
           ))}
         />
       </div>
-    </div>
+    </section>
   );
 }

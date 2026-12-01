@@ -41,7 +41,7 @@
         font-weight: var(--font-medium);
         line-height: var(--text-line-height-20);
         letter-spacing: 0.24px;
-        white-space: nowrap;
+        white-space: var(--toggle-text-white-space, nowrap);
       }
     }
   }

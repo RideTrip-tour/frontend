@@ -4,19 +4,15 @@ import style from './personalselection.module.scss';
 
 function PersonalSelection() {
   return (
-    <>
-      <div className={style.personalselection}>
-        <div className={style.personalselection__title}>
-          <div className={style.personalselection__title_small}>Учитываем каждую мелочь</div>
-        </div>
-        <div className={style.personalselection__text}>
-          Даже если заполните не всё - покажем самое лучшее.
-        </div>
-        <div className={style.personalselection__selects}>
-          <ToursFinder />
-        </div>
+    <section className={style.personalselection}>
+      <h2 className={style.personalselection__title}>Учитываем каждую мелочь</h2>
+      <p className={style.personalselection__text}>
+        Даже если заполните не всё - покажем самое лучшее.
+      </p>
+      <div className={style.personalselection__selects}>
+        <ToursFinder />
       </div>
-    </>
+    </section>
   );
 }
 

@@ -24,6 +24,8 @@ import { Recommendations } from '@/pages/Home/Recommendations';
 import Welcome from '@/pages/Home/Welcome';
 import { loginRequest, registerRequest, forgotPasswordRequest } from '@/services/authService';
 
+import style from './HomePage.module.scss';
+
 type View =
   | 'login'
   | 'register'
@@ -142,15 +144,17 @@ function HomePage() {
   return (
     <>
       <Welcome />
-      <Choice />
-      <Recommendations />
-      <Planning />
-      <PersonalSelection />
-      <Clients />
-
-      <PhotoBlock onClick={handlePhotoBlockCta} />
-
       <ScrollTopButton />
+
+      <div className={style.remainingSections}>
+        <Choice />
+        <Recommendations />
+        <Planning />
+        <PersonalSelection />
+        <Clients />
+
+        <PhotoBlock onClick={handlePhotoBlockCta} />
+      </div>
 
       {showTestMenu && (
         <TestMenuModal

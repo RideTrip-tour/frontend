@@ -18,7 +18,9 @@ export const ResortSlider = ({ windowWidth = 1440, className, items }: ResortSli
     <HorizontalCarousel
       items={items}
       windowWidth={windowWidth}
+      gap="clamp(12px, 2vw, 24px)"
       edgePadding={24}
+      scrollable
       className={rootClassName}
       renderControls={({ onPrevious, onNext, previousDisabled, nextDisabled, progress }) => (
         <div className={style.resortslider__controls}>

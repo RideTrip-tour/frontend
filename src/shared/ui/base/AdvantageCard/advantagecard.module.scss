@@ -60,3 +60,26 @@
     letter-spacing: 0.24px;
   }
 }
+
+@media (max-width: 767px) {
+  .advantagecard {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 12px;
+    min-height: 0;
+    padding: 16px;
+    border-radius: var(--radius-20);
+
+    &__iconWrap {
+      grid-row: span 2;
+      width: 40px;
+      height: 40px;
+    }
+
+    &__title {
+      font-size: 16px;
+      line-height: 22px;
+    }
+  }
+}

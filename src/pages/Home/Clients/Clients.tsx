@@ -48,24 +48,20 @@ function Clients() {
   ];
 
   return (
-    <>
-      <div className={style.clients}>
-        <div className={style.clients__title}>
-          <div className={style.clients__title_small}>Опыт тех, кто уже катался с нами</div>
-        </div>
-        <div className={style.clients__text}>Как это было на самом деле.</div>
-        <div className={style.clients__slider}>
-          <ReviewSlider
-            items={reviews.map((review, index) => (
-              <ReviewBigCard
-                key={index}
-                {...review}
-              />
-            ))}
-          />
-        </div>
+    <section className={style.clients}>
+      <h2 className={style.clients__title}>Опыт тех, кто уже катался с нами</h2>
+      <p className={style.clients__text}>Как это было на самом деле.</p>
+      <div className={style.clients__slider}>
+        <ReviewSlider
+          items={reviews.map((review, index) => (
+            <ReviewBigCard
+              key={index}
+              {...review}
+            />
+          ))}
+        />
       </div>
-    </>
+    </section>
   );
 }
 

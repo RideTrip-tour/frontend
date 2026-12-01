@@ -2,7 +2,7 @@
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  width: 272px;
+  width: var(--icon-select-width, 272px);
 
   &__trigger {
     padding: 0;
@@ -125,5 +125,67 @@
     width: 100%;
     height: 1px;
     background: var(--icon-select-divider);
+  }
+}
+
+@media (max-width: 1023px) {
+  .iconselect--open {
+    z-index: 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .iconselect {
+    &__trigger {
+      min-height: 56px;
+      padding: 6px 10px;
+      border-radius: var(--radius-16);
+      text-align: left;
+    }
+
+    &__iconWrap {
+      width: 40px;
+      height: 40px;
+    }
+
+    &__content {
+      flex: 1;
+      min-width: 0;
+      gap: 0;
+    }
+
+    &__label {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    &__value {
+      font-size: 14px;
+      white-space: normal;
+    }
+
+    &__dropdown {
+      top: calc(100% + 4px);
+      gap: 0;
+      padding: 4px 12px;
+      border-radius: var(--radius-16);
+    }
+
+    &__option {
+      position: relative;
+      min-height: 44px;
+      justify-content: center;
+      padding: 0 4px;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    &__divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
   }
 }

@@ -30,3 +30,14 @@
     box-shadow: 0px 12px 18px rgba(0, 0, 0, 0.15);
   }
 }
+
+@media (max-width: 1023px) {
+  .scrollTopButton {
+    position: sticky;
+    inset: calc(100svh - 60px) auto auto;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    margin: 0 16px -44px auto;
+  }
+}
