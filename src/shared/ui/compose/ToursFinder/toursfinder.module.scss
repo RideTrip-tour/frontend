@@ -1,44 +1,77 @@
 .toursFinder {
   width: 100%;
   background: var(--tours-finder-bg);
-  padding: 32px 20px;
+  padding: var(--spacing-32) var(--spacing-20);
   border-radius: var(--radius-40);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-6);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--spacing-24);
 
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 44px;
-    row-gap: 16px;
+    gap: var(--spacing-24) var(--spacing-20);
   }
 
   .group {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-  }
-
-  .input {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
+    gap: var(--spacing-12);
   }
 
   .groupTitle {
-    font-family: var(--text-font-family), sans-serif;
-    font-weight: var(--font-semi-bold);
-    font-size: var(--font-body-1-size);
+    font-family: var(--text-font-family-3);
+    font-weight: var(--font-medium);
+    font-size: var(--text-size-20);
     line-height: var(--text-line-height-24);
+    letter-spacing: 0.3px;
     color: var(--tours-finder-title-color);
   }
 
-  &__button {
+  .control {
+    --input-border-default: transparent;
+
     width: 100%;
+    height: 60px;
+    padding: 0 var(--spacing-20);
+    border-radius: var(--radius-20);
+    background: var(--color-white-1);
+    box-shadow: var(--shadow-4);
+    color: var(--color-gray-dark);
+    font-family: var(--text-font-family-3);
+    font-size: var(--text-size-16);
+    line-height: var(--text-line-height-20);
+    letter-spacing: 0.24px;
+
+    input {
+      padding: 0;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+  }
+
+  .select {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--spacing-16);
+    align-items: center;
+    border: 0;
+    text-align: left;
+    letter-spacing: 0.1px;
+    opacity: 1;
+
+    span {
+      overflow-wrap: anywhere;
+    }
+
+    svg {
+      justify-self: end;
+    }
+  }
+
+  &__button {
+    margin-inline: var(--spacing-20);
 
     &__btn {
       border: 0;
@@ -51,11 +84,13 @@
       gap: 12px;
       border-radius: var(--radius-100);
       background: var(--tours-finder-button-bg);
-      box-shadow: var(--shadow-2);
+      box-shadow: var(--shadow-4);
       color: var(--tours-finder-button-text);
-      font-family: var(--text-font-family), sans-serif;
+      font-family: var(--text-font-family-3);
       font-weight: var(--font-medium);
-      font-size: var(--font-body-1-size);
+      font-size: var(--text-size-20);
+      line-height: var(--text-line-height-24);
+      letter-spacing: 0.3px;
       cursor: pointer;
 
       span {

@@ -5,6 +5,7 @@
   flex-direction: column;
   align-items: center;
   margin-bottom: 172px;
+  padding-top: 80px;
 
   &__header {
     position: relative;
@@ -12,35 +13,33 @@
     flex-direction: column;
     align-items: center;
     gap: 24px;
-    margin-bottom: 80px;
+    margin-bottom: 134px;
   }
 
   &__title {
     text-align: center;
-    color: var(--Dark, #1a1a1a);
-    font-family: 'Poppins', sans-serif;
+    color: var(--color-black);
+    font-family: var(--text-font-family-3);
     font-size: 40px;
-    font-weight: 500;
+    font-weight: var(--font-medium);
     line-height: 60px;
   }
 
   &__subtitle {
-    max-width: 648px;
     text-align: center;
-    color: var(--Dark-gray, #5f6c7b);
-    font-family: 'Poppins', sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 24px;
+    color: var(--color-gray-dark);
+    font-family: var(--text-font-family-3);
+    font-size: var(--text-size-18);
+    font-weight: var(--font-medium);
+    line-height: var(--text-line-height-24);
     letter-spacing: 0.27px;
   }
 
   &__content {
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: 80px;
     width: 100%;
   }
 
@@ -54,13 +53,8 @@
   }
 
   &__photo {
-    width: 449px;
-    height: 696px;
-    object-fit: cover;
-    border-radius: 40px;
-    box-shadow:
-      0px 2px 6px 2px rgba(0, 0, 0, 0.15),
-      0px 1px 2px rgba(0, 0, 0, 0.3);
+    // Учитываем прозрачные поля с тенью, чтобы края фото совпали с карточками.
+    margin: -4px -12px -20px;
     flex-shrink: 0;
   }
 }

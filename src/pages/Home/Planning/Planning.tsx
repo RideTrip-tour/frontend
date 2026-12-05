@@ -2,11 +2,11 @@ import Steps from '@/shared/ui/base/Steps';
 
 import style from './planning.module.scss';
 
-function Planning() {
-  const handleCta = () => {
-    console.log('cta clicked');
-  };
+interface PlanningProps {
+  onCtaClick: () => void;
+}
 
+function Planning({ onCtaClick }: PlanningProps) {
   return (
     <div className={style.planning}>
       <div className={style.planning__inner}>
@@ -31,7 +31,7 @@ function Planning() {
                 text: 'Цены, маршруты, отели и отзывы',
               },
             }}
-            onCtaClick={handleCta}
+            onCtaClick={onCtaClick}
           />
         </div>
       </div>

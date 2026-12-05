@@ -21,6 +21,7 @@ interface InputProps {
   id?: string;
   name?: string;
   label?: string;
+  controlClassName?: string;
   'aria-label'?: string;
   'aria-describedby'?: string;
   maxLength?: number;
@@ -43,6 +44,7 @@ const Input = ({
   id,
   name,
   label,
+  controlClassName,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
   maxLength,
@@ -140,6 +142,7 @@ const Input = ({
 
   const classes = [
     style.input,
+    controlClassName,
     isFocused ? style['input--focus'] : '',
     !isValid ? style['input--invalid'] : '',
     disabled ? style['input--disabled'] : '',

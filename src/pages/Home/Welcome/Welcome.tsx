@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import IconSelect from '@/shared/ui/base/IconSelect';
@@ -6,28 +5,7 @@ import { Button } from '@/shared/ui/Button';
 
 import style from './welcome.module.scss';
 
-const locations = [
-  { value: 'turkey', label: 'Турция' },
-  { value: 'egypt', label: 'Египет' },
-  { value: 'italy', label: 'Италия' },
-];
-
-const dates = [
-  { value: 'may', label: 'Май 2026' },
-  { value: 'june', label: 'Июнь 2026' },
-  { value: 'july', label: 'Июль 2026' },
-];
-
-const activities = [
-  { value: 'snowboard', label: 'Сноуборд' },
-  { value: 'diving', label: 'Дайвинг' },
-  { value: 'hiking', label: 'Хайкинг' },
-];
-
 function Welcome() {
-  const [location, setLocation] = useState('');
-  const [date, setDate] = useState('');
-  const [activity, setActivity] = useState('');
   const navigate = useNavigate();
 
   const handleSearch = () => {
@@ -42,43 +20,34 @@ function Welcome() {
       </div>
       <div className={style.welcome__search}>
         <IconSelect
-          options={locations}
-          value={location}
-          onChange={setLocation}
-          text="Местоположение"
+          text="Чем займёмся?"
+          placeholder="Например, “Сноуборд”"
+          icon="ic:round-directions-run"
+          iconColor="var(--color-green)"
+          iconBg="rgb(60 179 113 / 10%)"
+        />
+
+        <IconSelect
+          text="Где?"
           placeholder="Выберите направление"
           icon="weui:location-filled"
-          iconColor="#1E4D8F"
-          iconBg="rgba(30,77,143,0.10)"
+          iconColor="var(--color-blue-dark-1)"
+          iconBg="var(--color-blue-dark-1-10)"
         />
 
         <IconSelect
-          options={dates}
-          value={date}
-          onChange={setDate}
-          text="Даты"
+          text="Когда?"
           placeholder="Выберите даты"
           icon="lets-icons:date-fill"
-          iconColor="#FF8A00"
-          iconBg="rgba(255,138,0,0.10)"
-        />
-
-        <IconSelect
-          options={activities}
-          value={activity}
-          onChange={setActivity}
-          text="Спорт и отдых"
-          placeholder='Например, "Сноуборд"'
-          icon="ic:round-directions-run"
-          iconColor="#3CB371"
-          iconBg="rgba(60,179,113,0.10)"
+          iconColor="var(--color-orange)"
+          iconBg="rgb(255 138 0 / 10%)"
         />
 
         <Button
           className={style.welcome__search_button}
           onClick={handleSearch}
           text="Поехали"
-          variant={'secondary'}
+          variant="secondary"
           icon="material-symbols:arrow-forward-rounded"
         />
       </div>
