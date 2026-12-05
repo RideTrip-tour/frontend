@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 
 import {
@@ -48,6 +48,7 @@ function HomePage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
+  const personalSelectionRef = useRef<HTMLDivElement>(null);
 
   const [view, setView] = useState<View>('none');
   const [isLoading, setIsLoading] = useState(false);
@@ -98,6 +99,14 @@ function HomePage() {
     void navigate('/', { replace: true });
   };
 
+  const handlePlanningCta = () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    personalSelectionRef.current?.scrollIntoView({
+      behavior: reducedMotion ? 'instant' : 'smooth',
+      block: 'center',
+    });
+  };
+
   const handleTestOpenView = (v: string) => {
     setView(v as View);
     setServerError('');
@@ -144,8 +153,8 @@ function HomePage() {
       <Welcome />
       <Choice />
       <Recommendations />
-      <Planning />
-      <PersonalSelection />
+      <Planning onCtaClick={handlePlanningCta} />
+      <PersonalSelection sectionRef={personalSelectionRef} />
       <Clients />
 
       <PhotoBlock onClick={handlePhotoBlockCta} />
