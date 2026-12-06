@@ -104,3 +104,27 @@
     }
   }
 }
+
+@media (max-width: 767px) {
+  :global(body.home-page) .photoblock {
+    margin-block: 40px 8px;
+    overflow: visible;
+
+    &__banner {
+      min-height: 184px;
+      padding: 20px 16px;
+      gap: 16px;
+      border: 1px solid #0e68d4;
+      border-radius: var(--radius-24);
+      box-shadow: var(--shadow-2);
+    }
+
+    &__title {
+      max-width: 270px;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  }
+}

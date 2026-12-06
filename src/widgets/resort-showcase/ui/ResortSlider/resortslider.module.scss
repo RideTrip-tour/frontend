@@ -66,3 +66,17 @@
     transition: none;
   }
 }
+
+@media (max-width: 767px) {
+  :global(body.home-page) {
+    .resortslider__controls {
+      margin-top: 0;
+      padding-inline: 16px;
+    }
+
+    .resortslider__progressWrap {
+      height: 12px;
+      background: #dfe7ef;
+    }
+  }
+}

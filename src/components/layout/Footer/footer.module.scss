@@ -330,3 +330,44 @@
     }
   }
 }
+
+@media (max-width: 767px) {
+  :global(body.home-page) .footer {
+    background: #f5f7fa;
+
+    &__inner {
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    &__sections {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    &__section {
+      width: 100%;
+      padding-block: 14px;
+      border-top: 1px solid #afb6bd;
+    }
+
+    &__sectionLink {
+      padding-block: 6px;
+    }
+
+    &__travel {
+      min-height: 100px;
+    }
+
+    &__travelBack,
+    &__travelFront {
+      font-size: min(24vw, 140px);
+    }
+
+    &__bottom {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+  }
+}

@@ -46,8 +46,11 @@
   .clients {
     &__title {
       margin: 48px 0 12px;
-      font-size: clamp(28px, 7vw, 36px);
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 18px;
+      font-weight: 700;
       line-height: 1.2;
+      max-width: calc(100% - 24px);
       text-wrap: balance;
     }
 

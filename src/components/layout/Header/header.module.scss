@@ -151,3 +151,19 @@
     }
   }
 }
+
+@media (max-width: 767px) {
+  .header_home {
+    top: max(16px, env(safe-area-inset-top));
+  }
+
+  .header__inner_home {
+    padding: 8px 10px;
+  }
+
+  .header__logo_home {
+    padding-left: 4px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}

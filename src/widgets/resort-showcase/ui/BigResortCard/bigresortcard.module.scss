@@ -299,3 +299,50 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 767px) {
+  :global(body.home-page) .card {
+    --resort-image-height: clamp(148px, 52vw, 260px);
+    width: min(420px, 100cqw);
+    min-height: 542px;
+    padding: 10px 10px 16px;
+    border: 1px solid #82b8f5;
+
+    &__content {
+      justify-content: flex-start;
+    }
+    &__title {
+      font-size: 19px;
+    }
+    &__conditionList {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    &__line {
+      margin-top: 0;
+    }
+    &__line:last-child {
+      margin-top: auto;
+    }
+    &__footer {
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+    &__footer button {
+      width: auto;
+      padding: 8px 12px;
+    }
+    &__priceValue {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    &__pricePer {
+      flex-basis: 100%;
+    }
+    &__priceFrom,
+    &__pricePer,
+    &__condition {
+      font-size: 14px;
+    }
+  }
+}

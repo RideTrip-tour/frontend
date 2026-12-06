@@ -156,3 +156,21 @@
     }
   }
 }
+
+@media (max-width: 767px) {
+  :global(body.home-page) .card {
+    width: min(440px, calc(100cqw - 26px));
+    min-height: 310px;
+
+    &__avatar {
+      width: 70px;
+      height: 70px;
+    }
+
+    &__date {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+  }
+}

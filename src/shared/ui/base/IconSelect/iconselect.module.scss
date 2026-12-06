@@ -189,3 +189,62 @@
     }
   }
 }
+
+@media (max-width: 767px) {
+  :global(body.home-page) .iconselect {
+    &__trigger {
+      min-height: 44px;
+      padding: 0 10px 0 0;
+      border-radius: var(--radius-100);
+      text-align: left;
+    }
+
+    &__iconWrap {
+      width: 44px;
+      height: 44px;
+    }
+
+    &__content {
+      flex: 1;
+      min-width: 0;
+      gap: 0;
+    }
+
+    &__label {
+      gap: 8px;
+    }
+
+    &__labelText,
+    &__value {
+      font-size: 15px;
+    }
+
+    &__value {
+      white-space: normal;
+    }
+
+    &__dropdown {
+      top: calc(100% + 4px);
+      gap: 0;
+      padding: 4px 12px;
+      border-radius: var(--radius-16);
+    }
+
+    &__option {
+      position: relative;
+      min-height: 44px;
+      justify-content: center;
+      padding: 0 4px;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    &__divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+  }
+}
