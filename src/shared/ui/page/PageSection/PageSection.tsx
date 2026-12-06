@@ -21,7 +21,10 @@ const PageSection = ({
     <div
       className={style.pagesection}
       style={{
-        padding: `${paddingVertical}px ${paddingHorizontal}px`,
+        padding:
+          paddingVertical === undefined || paddingHorizontal === undefined
+            ? undefined
+            : `var(--page-section-padding, ${paddingVertical}px ${paddingHorizontal}px)`,
         border: isEditing ? '1px solid var(--color-blue)' : undefined,
       }}
     >

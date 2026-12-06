@@ -10,10 +10,10 @@
 }
 
 .checkbox__box {
-  width: 22px;
-  height: 22px;
+  width: var(--checkbox-size, 22px);
+  height: var(--checkbox-size, 22px);
 
-  border-radius: 6px;
+  border-radius: var(--checkbox-radius, 6px);
 
   background-color: var(--checkbox-bg);
   border: 1px solid var(--checkbox-border);
@@ -25,6 +25,10 @@
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease;
+
+  > svg {
+    max-width: var(--checkbox-icon-max-width, none);
+  }
 }
 
 .checkbox__input:checked + .checkbox__box {

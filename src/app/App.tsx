@@ -10,7 +10,9 @@ import { useAuthStore } from '@/store';
 export function App() {
   const checkAuth = useAuthStore((s) => s.checkAuth);
   const location = useLocation();
-  const isCompactProfile = Boolean(matchPath('/profile', location.pathname));
+  const isCompactProfile = Boolean(
+    matchPath('/profile', location.pathname) || matchPath('/profile/settings', location.pathname),
+  );
   const deferSessionCheck = isPublicAuthRoute(location.pathname, location.search);
   useInitProfile();
 

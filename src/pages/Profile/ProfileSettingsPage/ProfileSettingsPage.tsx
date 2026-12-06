@@ -14,11 +14,12 @@ import './variables.css';
 function ProfileSettingsPage() {
   return (
     <div className={style.profilesettingspage}>
-      <PageContent>
+      <PageContent className={style.profilesettingspage__container}>
         <div className={style.profilesettingspage__header}>
           <BackLink
             text="К профилю"
             to="/profile"
+            className={style.profilesettingspage__backLink}
           />
           <div className={style.profilesettingspage__title}>Настройки</div>
         </div>

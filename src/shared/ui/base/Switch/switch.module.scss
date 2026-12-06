@@ -4,8 +4,8 @@
   align-items: center;
   justify-content: flex-start;
 
-  width: 51px;
-  height: 31px;
+  width: var(--switch-width, 51px);
+  height: var(--switch-height, 31px);
   padding: 2px;
 
   border: 0;
@@ -19,8 +19,8 @@
   transition: background-color var(--animation-speed-200) ease;
 
   &__knob {
-    width: 27px;
-    height: 27px;
+    width: var(--switch-knob-size, 27px);
+    height: var(--switch-knob-size, 27px);
     border-radius: var(--radius-100);
     background: var(--switch-knob-bg);
     box-shadow: var(--switch-knob-shadow);
@@ -32,7 +32,7 @@
     background: var(--switch-bg-active);
 
     .switch__knob {
-      transform: translateX(20px);
+      transform: translateX(calc(var(--switch-width, 51px) - var(--switch-knob-size, 27px) - 4px));
     }
   }
 

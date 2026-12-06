@@ -105,12 +105,10 @@ export function AppRouter() {
               index
               element={<ProfilePage />}
             />
-            <Route element={<PaddedLayout />}>
-              <Route
-                path="settings"
-                element={<ProfileSettingsPage />}
-              />
-            </Route>
+            <Route
+              path="settings"
+              element={<ProfileSettingsPage />}
+            />
           </Route>
         </Route>
       </Routes>
