@@ -1,3 +1,4 @@
+import ScrollTopButton from '@/components/layout/ScrollTopButton';
 import PhotoID from '@/pages/Profile/PhotoID';
 import ProfileInfo from '@/pages/Profile/ProfileInfo';
 import ProfileProgress from '@/pages/Profile/ProfileProgress';
@@ -15,6 +16,7 @@ function ProfilePage() {
         <ProfileInfo />
         <ProfileSteps />
       </PageContent>
+      <ScrollTopButton variant="mobile" />
     </div>
   );
 }

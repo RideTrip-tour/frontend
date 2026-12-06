@@ -29,6 +29,12 @@ body {
   font-family: var(--text-font-family), sans-serif;
 }
 
+@media (width < 1440px) {
+  body:has(> #root > main[data-compact-profile]) {
+    min-width: 0;
+  }
+}
+
 a {
   text-decoration: inherit;
 }

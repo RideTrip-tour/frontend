@@ -135,6 +135,7 @@ function SecurityBlock() {
         <div className={style.securityblock__rows}>
           <div className={style.securityblock__row}>
             <InfoRow
+              compact
               label="Email"
               value={email || 'Не указан'}
               actionText="Изменить"
@@ -144,6 +145,7 @@ function SecurityBlock() {
           <Divider />
           <div className={style.securityblock__row}>
             <InfoRow
+              compact
               label="Пароль"
               value={password}
               actionText="Изменить"
@@ -156,6 +158,7 @@ function SecurityBlock() {
           <Divider />
           <div className={style.securityblock__row}>
             <InfoRow
+              compact
               label="Номер телефона"
               value={phone || 'Не указан'}
               actionText={phone ? 'Изменить' : 'Добавить'}
@@ -165,6 +168,7 @@ function SecurityBlock() {
           <Divider />
           <div className={style.securityblock__row}>
             <InfoRow
+              compact
               label="Активные устройства"
               value="Посмотреть активные устройства"
               actionText="Смотреть"
