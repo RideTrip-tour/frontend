@@ -1,0 +1,63 @@
+.advantagecard {
+  align-self: stretch;
+  padding: 20px 24px;
+
+  background-color: var(--advantage-card-bg);
+  box-shadow: var(--shadow-4);
+  border-radius: var(--radius-24);
+
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 200px;
+
+  &__iconWrap {
+    width: 60px;
+    height: 60px;
+
+    background: var(--advantage-card-icon-bg);
+    box-shadow: var(--shadow-4);
+    border-radius: var(--radius-100);
+
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__icon {
+    color: var(--advantage-card-icon-color);
+    transform-origin: center;
+  }
+
+  &__title {
+    margin: 0;
+
+    color: var(--advantage-card-title-color);
+
+    font-family: var(--text-font-family-3);
+    font-size: var(--text-size-20);
+    font-weight: var(--font-bold);
+    line-height: var(--text-line-height-24);
+
+    letter-spacing: 0.27px;
+  }
+
+  &__text {
+    margin: 0;
+    align-self: stretch;
+
+    color: var(--advantage-card-text-color);
+
+    font-family: var(--text-font-family-3);
+    font-size: var(--font-body-2-size);
+    font-weight: var(--font-body-2-weight);
+    line-height: var(--text-line-height-20);
+
+    letter-spacing: 0.24px;
+    white-space: pre-line;
+  }
+}

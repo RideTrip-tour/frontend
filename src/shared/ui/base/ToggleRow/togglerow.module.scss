@@ -1,0 +1,18 @@
+.togglerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--toggle-row-gap, 0);
+
+  &__label {
+    font-size: var(--text-size-16);
+    color: var(--togglerow-label-color);
+  }
+}
+
+@media (width < 1440px) {
+  .togglerow__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,60 @@
+.choice {
+  width: 1440px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 172px;
+  padding-top: 80px;
+
+  &__header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 134px;
+  }
+
+  &__title {
+    text-align: center;
+    color: var(--color-black);
+    font-family: var(--text-font-family-3);
+    font-size: 40px;
+    font-weight: var(--font-medium);
+    line-height: 60px;
+  }
+
+  &__subtitle {
+    text-align: center;
+    color: var(--color-gray-dark);
+    font-family: var(--text-font-family-3);
+    font-size: var(--text-size-18);
+    font-weight: var(--font-medium);
+    line-height: var(--text-line-height-24);
+    letter-spacing: 0.27px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  &__col {
+    width: 400px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  &__photo {
+    // Учитываем прозрачные поля с тенью, чтобы края фото совпали с карточками.
+    margin: -4px -12px -20px;
+    flex-shrink: 0;
+  }
+}
