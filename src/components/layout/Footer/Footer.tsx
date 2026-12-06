@@ -1,14 +1,51 @@
 import { Icon } from '@iconify/react';
+import { useId, useState } from 'react';
+
+import ScrollTopButton from '../ScrollTopButton';
 
 import style from './footer.module.scss';
 
+const sections = [
+  {
+    title: 'Навигация',
+    links: [
+      ['/', 'Главная'],
+      ['/trip-builder', 'Собрать поездку'],
+      ['/tours', 'Мои туры'],
+      ['/saved', 'Избранные'],
+    ],
+  },
+  {
+    title: 'Как это работает',
+    links: [
+      ['/how-to-build', 'Как собрать поездку?'],
+      ['/what-to-take', 'Что взять с собой?'],
+      ['/quick-search', 'Быстрый подбор'],
+      ['/advanced-search', 'Расширенный поиск'],
+    ],
+  },
+  {
+    title: 'О сервисе',
+    links: [
+      ['/about', 'О нас'],
+      ['/reviews', 'Отзывы'],
+    ],
+  },
+];
+
 export function Footer() {
+  const sectionId = useId();
+  const [expanded, setExpanded] = useState([true, false, false]);
+
   return (
     <footer className={style.footer}>
       <div className={style.footer__inner}>
         <div className={style.footer__top}>
           <div className={style.footer__brand}>
             <div className={style.footer__logo}>Logo</div>
+            <div className={style.footer__backToTop}>
+              <ScrollTopButton />
+            </div>
             <div className={style.footer__socials}>
               <a
                 href="/social/telegram"
@@ -31,89 +68,61 @@ export function Footer() {
             </div>
           </div>
 
-          <div className={style.footer__sections}>
-            <div className={style.footer__section}>
-              <div className={style.footer__sectionTitle}>НАВИГАЦИЯ</div>
-              <a
-                href="/"
-                className={style.footer__sectionLink}
-              >
-                Главная
-              </a>
-              <a
-                href="/trip-builder"
-                className={style.footer__sectionLink}
-              >
-                Собрать поездку
-              </a>
-              <a
-                href="/tours"
-                className={style.footer__sectionLink}
-              >
-                Мои туры
-              </a>
-              <a
-                href="/saved"
-                className={style.footer__sectionLink}
-              >
-                Избранные
-              </a>
-            </div>
-
-            <div className={style.footer__section}>
-              <div className={style.footer__sectionTitle}>Как это работает</div>
-              <a
-                href="/how-to-build"
-                className={style.footer__sectionLink}
-              >
-                Как собрать поездку?
-              </a>
-              <a
-                href="/what-to-take"
-                className={style.footer__sectionLink}
-              >
-                Что взять с собой?
-              </a>
-              <a
-                href="/quick-search"
-                className={style.footer__sectionLink}
-              >
-                Быстрый подбор
-              </a>
-              <a
-                href="/advanced-search"
-                className={style.footer__sectionLink}
-              >
-                Расширенный поиск
-              </a>
-            </div>
-
-            <div className={style.footer__section}>
-              <div className={style.footer__sectionTitle}>О сервисе</div>
-              <a
-                href="/about"
-                className={style.footer__sectionLink}
-              >
-                О нас
-              </a>
-              <a
-                href="/reviews"
-                className={style.footer__sectionLink}
-              >
-                Отзывы
-              </a>
-            </div>
+          <div className={style.footer__support}>
+            <span className={style.footer__supportLabel}>Нужна помощь? Напишите нам</span>
+            <a
+              href="mailto:support.travel@mail.ru"
+              className={style.footer__supportEmail}
+            >
+              support.travel@mail.ru
+            </a>
           </div>
-        </div>
 
-        <div className={style.footer__support}>
-          <span className={style.footer__supportLabel}>Нужна помощь? Напишите нам</span>
-          <a
-            href="mailto:support.travel@mail.ru"
-            className={style.footer__supportEmail}
-          >
-            support.travel@mail.ru
-          </a>
+          <div className={style.footer__sections}>
+            {sections.map(({ title, links }, index) => {
+              const id = `${sectionId}-${index}`;
+              return (
+                <div
+                  className={style.footer__section}
+                  key={title}
+                >
+                  <div className={style.footer__sectionTitle}>{title}</div>
+                  <button
+                    type="button"
+                    className={style.footer__sectionToggle}
+                    aria-expanded={expanded[index]}
+                    aria-controls={id}
+                    onClick={() =>
+                      setExpanded((current) =>
+                        current.map((open, i) => (i === index ? !open : open)),
+                      )
+                    }
+                  >
+                    {index === 1 ? `${title}?` : title}
+                    <span
+                      className={style.footer__chevron}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <div
+                    id={id}
+                    className={style.footer__sectionLinks}
+                    data-expanded={expanded[index]}
+                  >
+                    {links.map(([href, label]) => (
+                      <a
+                        href={href}
+                        className={style.footer__sectionLink}
+                        key={href}
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div
@@ -123,6 +132,11 @@ export function Footer() {
           <span className={style.footer__travelBack}>travel</span>
           <span className={style.footer__travelFront}>travel</span>
         </div>
+
+        <p className={style.footer__notice}>
+          *Информация о турах, отелях и ценах носит справочный характер и не является публичной
+          офертой
+        </p>
 
         <div className={style.footer__divider} />
 

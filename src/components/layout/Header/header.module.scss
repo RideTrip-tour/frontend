@@ -167,3 +167,35 @@
     font-weight: 700;
   }
 }
+
+.desktopActions {
+  display: contents;
+}
+
+@media (max-width: 767px) {
+  .header_default {
+    justify-content: flex-start;
+    margin-top: 16px;
+    padding-inline: 16px;
+  }
+
+  .header__inner {
+    display: flex;
+    width: calc(100vw - 32px);
+    height: 44px;
+    padding: 0 8px 0 12px;
+    border-radius: 32px;
+  }
+
+  .header__logo {
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .header__nav,
+  .desktopActions {
+    display: none;
+  }
+}

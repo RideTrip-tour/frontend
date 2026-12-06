@@ -41,3 +41,9 @@
     margin: 0 16px -44px auto;
   }
 }
+
+@media (max-width: 767px) {
+  :global(main) > .scrollTopButton {
+    display: none;
+  }
+}

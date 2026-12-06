@@ -9,11 +9,12 @@ import style from './modalshell.module.scss';
 interface ModalShellProps {
   isOpen: boolean;
   title?: string;
+  contentClassName?: string;
   onClose: () => void;
   children: ReactNode;
 }
 
-const ModalShell = ({ isOpen, title, onClose, children }: ModalShellProps) => {
+const ModalShell = ({ isOpen, title, contentClassName, onClose, children }: ModalShellProps) => {
   const titleId = useId();
 
   return (
@@ -27,7 +28,7 @@ const ModalShell = ({ isOpen, title, onClose, children }: ModalShellProps) => {
         >
           <motion.div
             key="modal"
-            className={style.modal}
+            className={contentClassName ? `${style.modal} ${contentClassName}` : style.modal}
             initial={{ y: '100vh', opacity: 1 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: '100vh', opacity: 1 }}
