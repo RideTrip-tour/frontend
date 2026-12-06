@@ -1,3 +1,4 @@
+import ScrollTopButton from '@/components/layout/ScrollTopButton';
 import BackLink from '@/shared/ui/base/BackLink';
 import PageContent from '@/shared/ui/page/PageContent';
 
@@ -31,6 +32,7 @@ function ProfileSettingsPage() {
           <AccountBlock />
         </div>
       </PageContent>
+      <ScrollTopButton variant="mobile" />
     </div>
   );
 }

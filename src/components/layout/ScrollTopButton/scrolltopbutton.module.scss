@@ -30,3 +30,22 @@
     box-shadow: 0px 12px 18px rgba(0, 0, 0, 0.15);
   }
 }
+
+.mobileScrollTopButton {
+  display: none;
+}
+
+@media (width < 1440px) {
+  .mobileScrollTopButton {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+
+    &,
+    &:hover {
+      box-shadow: 0px 8px 12px 0px #0000001a;
+    }
+  }
+}
