@@ -44,3 +44,21 @@
     color: var(--profileprogress-text-primary);
   }
 }
+
+@media (width < 1440px) {
+  .profileprogress {
+    width: 100%;
+    margin: 0;
+    gap: 8px;
+
+    &__bar,
+    &__fill {
+      height: 8px;
+    }
+
+    &__title {
+      text-align: center;
+      font-family: var(--text-font-family-2);
+    }
+  }
+}

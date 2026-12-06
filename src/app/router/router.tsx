@@ -100,12 +100,12 @@ export function AppRouter() {
         </Route>
 
         <Route element={<ProtectedRoute />}>
-          <Route element={<PaddedLayout />}>
-            <Route path="/profile">
-              <Route
-                index
-                element={<ProfilePage />}
-              />
+          <Route path="/profile">
+            <Route
+              index
+              element={<ProfilePage />}
+            />
+            <Route element={<PaddedLayout />}>
               <Route
                 path="settings"
                 element={<ProfileSettingsPage />}

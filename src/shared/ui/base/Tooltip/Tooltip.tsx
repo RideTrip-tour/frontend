@@ -8,10 +8,11 @@ interface TooltipProps {
   text: string;
   position?: 'top' | 'bottom' | 'left' | 'right';
   visible?: boolean;
+  contentClassName?: string;
   children: ReactNode;
 }
 
-const Tooltip = ({ text, position = 'top', visible, children }: TooltipProps) => {
+const Tooltip = ({ text, position = 'top', visible, contentClassName, children }: TooltipProps) => {
   const [hoverVisible, setHoverVisible] = useState(false);
 
   const isVisible = visible === true || (visible === undefined && hoverVisible);
@@ -25,7 +26,15 @@ const Tooltip = ({ text, position = 'top', visible, children }: TooltipProps) =>
       {children}
 
       {isVisible && (
-        <div className={`${style.tooltip__content} ${style[`tooltip__content--${position}`]}`}>
+        <div
+          className={[
+            style.tooltip__content,
+            style[`tooltip__content--${position}`],
+            contentClassName,
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
           {text}
         </div>
       )}
