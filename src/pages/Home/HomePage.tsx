@@ -154,17 +154,12 @@ function HomePage() {
     <>
       <Welcome />
       <ScrollTopButton />
-      <Choice />
-      <Recommendations />
-      <Planning onCtaClick={handlePlanningCta} />
-      <PersonalSelection sectionRef={personalSelectionRef} />
-      <Clients />
 
       <div className={style.remainingSections}>
         <Choice />
         <Recommendations />
-        <Planning />
-        <PersonalSelection />
+        <Planning onCtaClick={handlePlanningCta} />
+        <PersonalSelection sectionRef={personalSelectionRef} />
         <Clients />
 
         <PhotoBlock onClick={handlePhotoBlockCta} />
