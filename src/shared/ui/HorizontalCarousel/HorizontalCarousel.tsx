@@ -67,9 +67,7 @@ export function HorizontalCarousel({
   const measure = useCallback(() => {
     const track = trackRef.current;
 
-    if (!track || !windowRef.current) return;
-
-    setMeasuredWidth(windowRef.current.clientWidth);
+    if (!track) return;
 
     const savedTransform = track.style.transform;
     track.style.transform = 'none';
@@ -110,7 +108,6 @@ export function HorizontalCarousel({
 
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(track);
-    if (windowRef.current) resizeObserver.observe(windowRef.current);
 
     if (viewport) {
       resizeObserver.observe(viewport);
@@ -200,8 +197,7 @@ export function HorizontalCarousel({
     progress,
   };
 
-  const trackStyle: CSSProperties & Record<'--carousel-content-width', string> = {
-    '--carousel-content-width': `${viewportWidth}px`,
+  const trackStyle: CSSProperties = {
     gap: typeof gap === 'number' ? `${gap}px` : gap,
     transform: scrollable ? undefined : `translateX(-${currentOffset}px)`,
   };
