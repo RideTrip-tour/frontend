@@ -1,5 +1,5 @@
 import { Icon } from '@iconify/react';
-import { useRef, useState, useEffect, type ChangeEvent } from 'react';
+import { useRef, useState, useEffect, type ChangeEvent, type CSSProperties } from 'react';
 
 import style from './profilephoto.module.scss';
 
@@ -44,18 +44,13 @@ const ProfilePhoto = ({ photo, size = 160, onUpload }: ProfilePhotoProps) => {
     };
   }, [preview]);
 
-  const iconSize = size * 0.42;
-
   return (
     <>
       <button
         type="button"
         className={style.profilePhoto}
         aria-label="Добавить или изменить фото профиля"
-        style={{
-          width: size,
-          height: size,
-        }}
+        style={{ '--profile-photo-default-size': `${size}px` } as CSSProperties}
         onClick={handleClick}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -69,18 +64,12 @@ const ProfilePhoto = ({ photo, size = 160, onUpload }: ProfilePhotoProps) => {
               alt="profile"
             />
           ) : (
-            <Icon
-              icon="ic:sharp-face-2"
-              style={{ fontSize: iconSize }}
-            />
+            <Icon icon="ic:sharp-face-2" />
           )}
         </div>
 
         <div className={[style.state, style.stateHover, isHovered ? '' : style.hidden].join(' ')}>
-          <Icon
-            icon="ic:round-photo-camera"
-            style={{ fontSize: iconSize }}
-          />
+          <Icon icon="ic:round-photo-camera" />
           <span className={style.text}>Добавить фото</span>
         </div>
       </button>

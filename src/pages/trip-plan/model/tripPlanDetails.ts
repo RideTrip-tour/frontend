@@ -98,6 +98,9 @@ export function buildTripHeader(
     });
   if (trip.transfer) badges.push({ icon: 'transfer', text: trip.transfer.label });
   const activities = [...trip.activities, ...trip.liftTypes];
+  const defaultTotalNote = trip.tourPackage ? 'за 1 человека' : '';
+  const totalNote = guests.priceLabel ? `за ${guests.priceLabel}` : defaultTotalNote;
+
   return {
     title: details.title,
     subtitle: [
@@ -109,7 +112,7 @@ export function buildTripHeader(
       .join(' • '),
     badges,
     totalLabel: prices.totalLabel,
-    totalNote: guests.priceLabel ? `за ${guests.priceLabel}` : '',
+    totalNote,
   };
 }
 

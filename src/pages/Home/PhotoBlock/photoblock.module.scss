@@ -18,7 +18,8 @@
     justify-content: center;
     gap: 32px;
     background: var(--photoblock-bg);
-    background-image: var(--photoblock-bg-image);
+    background-image:
+      linear-gradient(rgb(26 26 26 / 36%), rgb(26 26 26 / 36%)), var(--photoblock-bg-image);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

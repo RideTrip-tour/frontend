@@ -27,3 +27,29 @@
     }
   }
 }
+
+@media (width < 1440px) {
+  .privacyblock {
+    gap: 12px;
+
+    &__group {
+      gap: 12px;
+    }
+
+    &__groupTitle {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &__checks,
+    &__checks--medium {
+      --checkoption-gap: 12px;
+      --checkoption-line-height: 20px;
+      --checkbox-size: 20px;
+      --checkbox-radius: 3px;
+
+      width: 100%;
+    }
+  }
+}

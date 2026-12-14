@@ -1,16 +1,29 @@
+import type { Ref } from 'react';
+
 import ToursFinder from '@/shared/ui/compose/ToursFinder';
 
 import style from './personalselection.module.scss';
 
-function PersonalSelection() {
+interface PersonalSelectionProps {
+  sectionRef: Ref<HTMLDivElement>;
+}
+
+function PersonalSelection({ sectionRef }: PersonalSelectionProps) {
   return (
-    <section className={style.personalselection}>
-      <h2 className={style.personalselection__title}>Учитываем каждую мелочь</h2>
-      <p className={style.personalselection__text}>
-        Даже если заполните не всё - покажем самое лучшее.
-      </p>
-      <div className={style.personalselection__selects}>
-        <ToursFinder />
+    <>
+      <div
+        ref={sectionRef}
+        className={style.personalselection}
+      >
+        <div className={style.personalselection__title}>
+          <div className={style.personalselection__title_small}>Учитываем каждую мелочь</div>
+        </div>
+        <div className={style.personalselection__text}>
+          Даже если заполните не всё - покажем самое лучшее.
+        </div>
+        <div className={style.personalselection__selects}>
+          <ToursFinder />
+        </div>
       </div>
     </section>
   );

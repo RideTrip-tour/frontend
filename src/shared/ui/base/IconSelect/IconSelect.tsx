@@ -11,9 +11,9 @@ interface Option {
 }
 
 interface IconSelectProps {
-  options: Option[];
+  options?: Option[];
   value?: string;
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
   placeholder: string;
   text: string;
   icon: string;
@@ -22,7 +22,7 @@ interface IconSelectProps {
 }
 
 const IconSelect = ({
-  options,
+  options = [],
   value,
   onChange,
   placeholder = 'Select...',
@@ -32,25 +32,24 @@ const IconSelect = ({
   iconBg = 'rgba(30, 77, 143, 0.10)',
 }: IconSelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const hasOptions = options.length > 0;
+  const isExpanded = hasOptions && isOpen;
 
   const selected = options.find((o) => o.value === value);
 
   const handleSelect = (val: string) => {
-    onChange(val);
+    onChange?.(val);
     setIsOpen(false);
   };
 
-  const classes = [style.iconselect, isOpen ? style['iconselect--open'] : '']
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <div className={classes}>
+    <div className={style.iconselect}>
       <button
         type="button"
         className={style.iconselect__trigger}
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-expanded={isOpen}
+        disabled={!hasOptions}
+        aria-expanded={hasOptions ? isExpanded : undefined}
       >
         <div
           className={style.iconselect__iconWrap}
@@ -59,6 +58,7 @@ const IconSelect = ({
           <Icon
             icon={icon}
             width="24"
+            aria-hidden="true"
             style={{ color: iconColor }}
           />
         </div>
@@ -70,6 +70,7 @@ const IconSelect = ({
               icon="iconamoon:arrow-down-2"
               width="20"
               className={style.iconselect__arrow}
+              aria-hidden="true"
             />
           </div>
 
@@ -77,7 +78,7 @@ const IconSelect = ({
         </div>
       </button>
 
-      {isOpen && (
+      {isExpanded && (
         <div className={style.iconselect__dropdown}>
           {options.map((opt, index) => (
             <button

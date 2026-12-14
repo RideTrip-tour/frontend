@@ -1,23 +1,16 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import {
-  DownloadIcon,
-  PlainIcon,
-  HotelIcon,
-  SaveIcon,
-  ShareIcon,
-  TaxiIcon,
-} from '@/assets/icons/constructor';
+import { DownloadIcon, HotelIcon, SaveIcon, ShareIcon, TaxiIcon } from '@/assets/icons/constructor';
+import { TripCostSummary, TripHero } from '@/entities/trip';
 import {
   getTripPlanContextKey,
-  TripPlanCostSummary,
-  TripPlanHero,
   type TripPlanInfoAction,
   TripPlanInfoSection,
   TripPlanTravelersSection,
   useTripPlan,
 } from '@/entities/trip-plan';
+import PlaneIcon from '@/shared/assets/icons/PlaneIcon.svg?react';
 import { BackLink } from '@/shared/ui/base';
 import { Button } from '@/shared/ui/Button';
 import { getPartnerOffersReturnPath, useConstructor } from '@/widgets/travel-constructor';
@@ -95,7 +88,7 @@ export default function TripPlanPage() {
         onClick={() => navigate(offersPath)}
         text="К подобранным вариантам"
       />
-      <TripPlanHero
+      <TripHero
         title={plan.title}
         subtitle={plan.subtitle}
         badges={plan.badges}
@@ -145,7 +138,7 @@ export default function TripPlanPage() {
       <div className={styles.sections}>
         <TripPlanInfoSection
           title="Билеты"
-          icon={<PlainIcon />}
+          icon={<PlaneIcon aria-hidden="true" />}
           fields={plan.tickets.fields}
           footer={plan.tickets.footer}
           amenities={plan.tickets.amenities}
@@ -173,7 +166,7 @@ export default function TripPlanPage() {
           additional={plan.additional}
           onEdit={() => edit('people')}
         />
-        <TripPlanCostSummary
+        <TripCostSummary
           costs={plan.costs}
           totalLabel={plan.perPersonTotalLabel}
           totalNote="за 1 человека"

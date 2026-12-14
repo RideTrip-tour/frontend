@@ -21,7 +21,6 @@ function PhotoID() {
         <div className={style.photoid__info}>
           <div className={style.photoid__avatar}>
             <ProfilePhoto
-              size={160}
               onUpload={async (file) => {
                 console.log('upload:', file);
               }}
@@ -36,6 +35,7 @@ function PhotoID() {
                 text={copied ? 'Скопировано!' : 'Скопировать'}
                 position="top"
                 visible={copied || undefined}
+                contentClassName={style.photoid__copyTooltip}
               >
                 <button
                   className={style.photoid__copy}

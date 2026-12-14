@@ -3,7 +3,7 @@
 
 body[data-theme='light'] {
   --photoblock-bg: var(--color-black);
-  --photoblock-bg-image: url('/assets/images/pages/home/home-page-photo-block.png');
+  --photoblock-bg-image: url('/assets/images/pages/home/photoblock-banner.webp');
   --photoblock-title: var(--color-white);
 }
 

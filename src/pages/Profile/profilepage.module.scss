@@ -3,4 +3,18 @@
   display: flex;
   justify-content: center;
   box-sizing: border-box;
+  padding-block: 50px 120px;
+}
+
+@media (width < 1440px) {
+  .profilepage {
+    --text-font-family: var(--text-font-family-3);
+
+    padding: 24px 16px 0;
+
+    > div {
+      max-width: 640px;
+      gap: 20px;
+    }
+  }
 }
