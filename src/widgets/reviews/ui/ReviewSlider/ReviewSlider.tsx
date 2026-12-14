@@ -29,22 +29,30 @@ const ReviewSlider = ({
   const [showAll, setShowAll] = useState(false);
 
   return (
-    <>
-      <HorizontalCarousel
-        items={items}
-        windowWidth={windowWidth}
-        edgePadding={edgePadding}
-        windowPadding={{ top: 4, bottom: 8 }}
-        className={rootClassName}
-        renderControls={({ onPrevious, onNext, previousDisabled, nextDisabled }) => (
-          <div className={style.reviewslider__controls}>
-            <Button
-              className={style.viewAll}
-              icon={<ArrowRightIcon />}
-              iconPosition="right"
-              text="Смотреть все отзывы"
-              variant="secondary"
-              onClick={onViewAll ?? (() => setShowAll(true))}
+    <HorizontalCarousel
+      items={items}
+      windowWidth={windowWidth}
+      gap="clamp(12px, 2vw, 24px)"
+      edgePadding={24}
+      scrollable
+      className={rootClassName}
+      renderControls={({ onPrevious, onNext, previousDisabled, nextDisabled }) => (
+        <div className={style.reviewslider__controls}>
+          <Button
+            icon="material-symbols:arrow-forward-rounded"
+            iconPosition="right"
+            text="Смотреть все отзывы"
+            variant="secondary"
+            onClick={() => onViewAll?.()}
+          />
+
+          <div className={style.reviewslider__buttons}>
+            <IconButton
+              icon="iconamoon:arrow-left-2"
+              variant="pagination"
+              ariaLabel="Предыдущий отзыв"
+              onClick={onPrevious}
+              disabled={previousDisabled}
             />
 
             <div className={style.reviewslider__buttons}>

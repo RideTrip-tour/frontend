@@ -73,7 +73,7 @@ export const BigResortCard = ({
       <div className={style.card__content}>
         <div className={style.card__header}>
           <div className={style.card__titleBlock}>
-            <h2 className={style.card__title}>{title}</h2>
+            <h3 className={style.card__title}>{title}</h3>
             <div className={style.card__rating}>
               <RatingNumber value={rating} />
               <div className={style.card__divider} />
@@ -89,7 +89,7 @@ export const BigResortCard = ({
         <div className={style.card__line} />
 
         <div className={style.card__info}>
-          <h3 className={style.card__subtitle}>Дополнительная информация:</h3>
+          <h4 className={style.card__subtitle}>Дополнительная информация:</h4>
 
           <ul className={style.card__list}>
             {info.map((item) => (
@@ -99,7 +99,7 @@ export const BigResortCard = ({
         </div>
 
         <div className={style.card__conditions}>
-          <h3 className={style.card__subtitle}>Маршруты и условия:</h3>
+          <h4 className={style.card__subtitle}>Маршруты и условия:</h4>
 
           <div className={style.card__conditionList}>
             {conditions.map((c) => {

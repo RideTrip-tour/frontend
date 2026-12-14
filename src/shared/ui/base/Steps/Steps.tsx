@@ -30,36 +30,27 @@ const Steps = ({ steps, onCtaClick, ctaText = 'Начнём подбор' }: Ste
           alt=""
         />
 
-        <div className={style.steps__row}>
-          {entries.map(({ number }) => (
-            <div
+        <ol className={style.steps__list}>
+          {entries.map(({ number, title, text }) => (
+            <li
               key={number}
-              className={style.steps__col}
+              className={style.steps__item}
             >
               <div className={style.steps__dot}>
                 <span className={style.steps__dot_value}>{number}</span>
               </div>
-            </div>
-          ))}
-        </div>
-
-        <div className={style.steps__row}>
-          {entries.map(({ number, title, text }) => (
-            <div
-              key={number}
-              className={style.steps__col}
-            >
               <div className={style.steps__card}>
                 <div className={style.steps__title}>{title}</div>
                 <div className={style.steps__text}>{text}</div>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
       {onCtaClick && (
         <button
+          type="button"
           className={style.steps__cta}
           onClick={onCtaClick}
         >

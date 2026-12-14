@@ -24,6 +24,7 @@ export interface HorizontalCarouselProps {
   gap?: number | string;
   edgePadding?: number;
   windowPadding?: CarouselPadding;
+  scrollable?: boolean;
   className?: string;
   renderControls?: (controls: HorizontalCarouselControls) => ReactNode;
   renderWindowControls?: (controls: HorizontalCarouselControls) => ReactNode;
@@ -45,15 +46,17 @@ export function HorizontalCarousel({
   gap = DEFAULT_GAP,
   edgePadding = DEFAULT_EDGE_PADDING,
   windowPadding,
+  scrollable = false,
   className,
   renderControls,
   renderWindowControls,
 }: Readonly<HorizontalCarouselProps>) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const windowRef = useRef<HTMLDivElement>(null);
-  const [measuredWidth, setMeasuredWidth] = useState<number>();
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   const [measurements, setMeasurements] = useState<CardMeasurement[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [scrollOffset, setScrollOffset] = useState(0);
+  const [scrollableWidth, setScrollableWidth] = useState(windowWidth);
   const children = Children.toArray(items);
 
   const paddingTop = windowPadding?.top ?? DEFAULT_VERTICAL_PADDING;
@@ -85,7 +88,12 @@ export function HorizontalCarousel({
 
     track.style.transform = savedTransform;
     setMeasurements(nextMeasurements);
-  }, []);
+
+    if (viewport) {
+      setScrollableWidth(viewport.clientWidth);
+      setScrollOffset(viewport.scrollLeft);
+    }
+  }, [viewport]);
 
   useEffect(() => {
     measure();
@@ -104,12 +112,19 @@ export function HorizontalCarousel({
     resizeObserver.observe(track);
     if (windowRef.current) resizeObserver.observe(windowRef.current);
 
+    if (viewport) {
+      resizeObserver.observe(viewport);
+    }
+
     return () => resizeObserver.disconnect();
-  }, [measure]);
+  }, [measure, viewport]);
 
   const lastCard = measurements.at(-1);
   const totalWidth = lastCard ? lastCard.left + lastCard.width : 0;
-  const viewportWidth = Math.max(0, (measuredWidth ?? windowWidth) - paddingLeft - paddingRight);
+  const viewportWidth = Math.max(
+    0,
+    (scrollable ? scrollableWidth : windowWidth) - paddingLeft - paddingRight,
+  );
   const maxOffset = Math.max(0, totalWidth - viewportWidth);
 
   const getOffset = useCallback(
@@ -128,7 +143,9 @@ export function HorizontalCarousel({
     [maxOffset, measurements, viewportWidth],
   );
 
-  const currentOffset = getOffset(activeIndex);
+  const currentOffset = scrollable
+    ? Math.min(Math.max(0, scrollOffset), maxOffset)
+    : getOffset(activeIndex);
 
   const findNextIndex = (offset: number) => {
     const visibleRightEdge = offset + viewportWidth;
@@ -150,16 +167,25 @@ export function HorizontalCarousel({
     return 0;
   };
 
+  const goToIndex = (index: number) => {
+    if (scrollable) {
+      viewport?.scrollTo({ left: getOffset(index), behavior: 'auto' });
+      return;
+    }
+
+    setActiveIndex(index);
+  };
+
   const onNext = () => {
     if (currentOffset >= maxOffset - 1) return;
 
-    setActiveIndex(findNextIndex(currentOffset));
+    goToIndex(findNextIndex(currentOffset));
   };
 
   const onPrevious = () => {
     if (currentOffset <= 1) return;
 
-    setActiveIndex(findPreviousIndex(currentOffset));
+    goToIndex(findPreviousIndex(currentOffset));
   };
 
   const previousDisabled = currentOffset <= 1;
@@ -177,7 +203,7 @@ export function HorizontalCarousel({
   const trackStyle: CSSProperties & Record<'--carousel-content-width', string> = {
     '--carousel-content-width': `${viewportWidth}px`,
     gap: typeof gap === 'number' ? `${gap}px` : gap,
-    transform: `translateX(-${currentOffset}px)`,
+    transform: scrollable ? undefined : `translateX(-${currentOffset}px)`,
   };
 
   const windowStyle: CSSProperties = {
@@ -194,13 +220,22 @@ export function HorizontalCarousel({
   };
 
   const rootClassName = [style.horizontalcarousel, className].filter(Boolean).join(' ');
+  const windowClassName = [
+    style.horizontalcarousel__window,
+    scrollable && style['horizontalcarousel__window--scrollable'],
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={rootClassName}>
       <div
-        ref={windowRef}
-        className={style.horizontalcarousel__window}
+        ref={scrollable ? setViewport : undefined}
+        className={windowClassName}
         style={windowStyle}
+        onScroll={
+          scrollable ? (event) => setScrollOffset(event.currentTarget.scrollLeft) : undefined
+        }
       >
         <div
           ref={trackRef}

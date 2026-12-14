@@ -72,3 +72,28 @@
   justify-items: center;
   gap: 16px;
 }
+
+@media (max-width: 1240px) {
+  .reviewslider__buttons {
+    right: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .reviewslider__controls {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+    padding-inline: 16px;
+
+    button {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  .reviewslider__buttons {
+    position: static;
+    gap: 12px;
+  }
+}

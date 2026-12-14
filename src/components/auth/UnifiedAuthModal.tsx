@@ -155,15 +155,7 @@ export default function UnifiedAuthModal({
       ariaLabelledBy={titleId}
     >
       <motion.div
-        className={shellStyles.modal}
-        style={{
-          height: '672px',
-          overflow: 'hidden',
-          padding: '0 130px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-        }}
+        className={`${shellStyles.modal} ${shellStyles.unifiedModal}`}
         initial={{ y: '100vh' }}
         animate={{ y: 0 }}
         exit={{ y: '100vh' }}

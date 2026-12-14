@@ -10,6 +10,7 @@ interface LogoutConfirmModalProps {
   isOpen: boolean;
   isLoading?: boolean;
   serverError?: string;
+  contentClassName?: string;
   onClose: () => void;
   onConfirm: () => void | Promise<void>;
 }
@@ -18,6 +19,7 @@ const LogoutConfirmModal = ({
   isOpen,
   isLoading = false,
   serverError = '',
+  contentClassName,
   onClose,
   onConfirm,
 }: LogoutConfirmModalProps) => {
@@ -33,6 +35,7 @@ const LogoutConfirmModal = ({
     <ModalShell
       isOpen={isOpen}
       title="Выйти из аккаунта?"
+      contentClassName={contentClassName}
       onClose={onClose}
     >
       <ModalForm
