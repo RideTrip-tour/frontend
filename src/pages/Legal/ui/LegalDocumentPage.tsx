@@ -27,15 +27,19 @@ function LegalDocumentPage() {
   }
 
   return (
-    <main className={style.page}>
+    <div
+      className={style.page}
+      data-legal-document={slug}
+    >
       <div className={style.back}>
         <BackLink
+          className={style.backLink}
           text="К профилю/Настройки"
           to="/profile/settings"
         />
       </div>
       <LegalDocument content={getLegalDocumentContent(slug)} />
-    </main>
+    </div>
   );
 }
 

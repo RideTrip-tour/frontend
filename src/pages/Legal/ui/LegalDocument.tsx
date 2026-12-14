@@ -140,7 +140,10 @@ export function LegalDocument({ content }: LegalDocumentProps) {
   );
 
   return (
-    <article className={style.document}>
+    <article
+      className={style.document}
+      lang="ru"
+    >
       <ReactMarkdown
         remarkPlugins={remarkPlugins}
         components={components}
