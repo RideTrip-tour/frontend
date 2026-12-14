@@ -25,7 +25,7 @@ function PersonalSelection({ sectionRef }: PersonalSelectionProps) {
           <ToursFinder />
         </div>
       </div>
-    </section>
+    </>
   );
 }
 

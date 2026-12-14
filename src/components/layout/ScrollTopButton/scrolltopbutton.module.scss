@@ -45,8 +45,10 @@
 @media (max-width: 767px) {
   :global(main) > .scrollTopButton {
     display: none;
-.mobileScrollTopButton {
+  }
+  .mobileScrollTopButton {
   display: none;
+}
 }
 
 @media (width < 1440px) {
