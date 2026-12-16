@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 import { useCopyToClipboard } from '@/hooks';
-import { getLegalDocumentPath, LEGAL_DOCUMENTS } from '@/shared/config';
+import { getLegalDocumentPath, LEGAL_DOCUMENTS, type LegalDocumentSlug } from '@/shared/config';
 import Divider from '@/shared/ui/base/Divider';
 import MenuRow from '@/shared/ui/base/MenuRow';
 import SectionHeader from '@/shared/ui/base/SectionHeader';
@@ -13,6 +13,15 @@ import style from './documentsblock.module.scss';
 import './variables.css';
 
 const SUPPORT_EMAIL = 'support.travel@mail.ru';
+
+const compactDocuments = [
+  { slug: 'privacy-policy', title: 'Политика конфиденциальности' },
+  { slug: 'user-agreement', title: 'Пользовательское соглашение' },
+  { slug: 'privacy-consent', title: 'Обработка персональных данных' },
+  { slug: 'terms-of-service', title: 'Условия использования сервиса' },
+  { slug: 'marketing-consent', title: 'Согласие на рассылку' },
+  { slug: 'public-offer', title: 'Оферта' },
+] as const satisfies readonly { slug: LegalDocumentSlug; title: string }[];
 
 function DocumentsBlock() {
   const { copied, copy } = useCopyToClipboard();
@@ -48,6 +57,18 @@ function DocumentsBlock() {
             </div>
           ))}
         </div>
+        <ul className={style.documentsblock__compactList}>
+          {compactDocuments.map(({ slug, title }) => (
+            <li key={slug}>
+              <Link
+                to={getLegalDocumentPath(slug)}
+                className={style.documentsblock__documentLink}
+              >
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <div className={style.documentsblock__support}>
           <div className={style.documentsblock__supportText}>Нужна помощь? Напишите нам</div>
           <Tooltip

@@ -1,5 +1,5 @@
 import { Icon } from '@iconify/react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import Input from '@/shared/ui/base/Input';
 import Select from '@/shared/ui/base/Select';
@@ -44,6 +44,7 @@ const transportOptions = [
 ];
 
 export const ToursFinder = () => {
+  const destinationId = useId();
   const [destination, setDestination] = useState('');
   const [activity, setActivity] = useState('');
   const [budget, setBudget] = useState('');
@@ -54,6 +55,16 @@ export const ToursFinder = () => {
 
   const [openSelect, setOpenSelect] = useState<string | null>(null);
 
+  const selectProps = (key: string, value: string, setValue: (value: string) => void) => ({
+    value,
+    isOpen: openSelect === key,
+    onToggle: () => setOpenSelect((current) => (current === key ? null : key)),
+    onChange: (selectedValue: string) => {
+      setValue(selectedValue);
+      setOpenSelect(null);
+    },
+  });
+
   const handleSearch = () => {
     alert('Ищем тур...');
   };
@@ -61,9 +72,15 @@ export const ToursFinder = () => {
   return (
     <div className={style.toursFinder}>
       <div className={style.input}>
-        <div className={style.groupTitle}>Направление</div>
+        <label
+          className={style.groupTitle}
+          htmlFor={destinationId}
+        >
+          Направление
+        </label>
         <Input
-          placeholder="Укажите место назначения, например “Сочи”"
+          id={destinationId}
+          placeholder="Например, Сочи"
           value={destination}
           onChange={setDestination}
           onSubmit={setDestination}
@@ -75,11 +92,8 @@ export const ToursFinder = () => {
           <div className={style.groupTitle}>Стиль</div>
           <Select
             options={styleOptions}
-            value={styleTour}
-            onChange={setStyleTour}
             placeholder="Выберите стиль"
-            isOpen={openSelect === 'style'}
-            onToggle={() => setOpenSelect(openSelect === 'style' ? null : 'style')}
+            {...selectProps('style', styleTour, setStyleTour)}
           />
         </div>
 
@@ -87,11 +101,8 @@ export const ToursFinder = () => {
           <div className={style.groupTitle}>Длительность поездки</div>
           <Select
             options={durationOptions}
-            value={duration}
-            onChange={setDuration}
             placeholder="Длительность поездки"
-            isOpen={openSelect === 'duration'}
-            onToggle={() => setOpenSelect(openSelect === 'duration' ? null : 'duration')}
+            {...selectProps('duration', duration, setDuration)}
           />
         </div>
 
@@ -99,11 +110,8 @@ export const ToursFinder = () => {
           <div className={style.groupTitle}>Активность</div>
           <Select
             options={activityOptions}
-            value={activity}
-            onChange={setActivity}
             placeholder="Выберите активность"
-            isOpen={openSelect === 'activity'}
-            onToggle={() => setOpenSelect(openSelect === 'activity' ? null : 'activity')}
+            {...selectProps('activity', activity, setActivity)}
           />
         </div>
 
@@ -111,11 +119,8 @@ export const ToursFinder = () => {
           <div className={style.groupTitle}>Бюджет</div>
           <Select
             options={budgetOptions}
-            value={budget}
-            onChange={setBudget}
             placeholder="Запланируйте бюджет"
-            isOpen={openSelect === 'budget'}
-            onToggle={() => setOpenSelect(openSelect === 'budget' ? null : 'budget')}
+            {...selectProps('budget', budget, setBudget)}
           />
         </div>
 
@@ -123,11 +128,8 @@ export const ToursFinder = () => {
           <div className={style.groupTitle}>Ваш уровень</div>
           <Select
             options={levelOptions}
-            value={level}
-            onChange={setLevel}
             placeholder="Ваш уровень"
-            isOpen={openSelect === 'level'}
-            onToggle={() => setOpenSelect(openSelect === 'level' ? null : 'level')}
+            {...selectProps('level', level, setLevel)}
           />
         </div>
 
@@ -135,11 +137,8 @@ export const ToursFinder = () => {
           <div className={style.groupTitle}>Как добираться</div>
           <Select
             options={transportOptions}
-            value={transport}
-            onChange={setTransport}
             placeholder="Например, “Самолет”"
-            isOpen={openSelect === 'transport'}
-            onToggle={() => setOpenSelect(openSelect === 'transport' ? null : 'transport')}
+            {...selectProps('transport', transport, setTransport)}
           />
         </div>
       </div>

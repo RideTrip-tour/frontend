@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { matchPath, useLocation } from 'react-router';
 
 import { AppRouter } from '@/app/router';
 import { Header, Footer } from '@/components';
@@ -10,6 +10,9 @@ import { useAuthStore } from '@/store';
 export function App() {
   const checkAuth = useAuthStore((s) => s.checkAuth);
   const location = useLocation();
+  const isCompactProfile = Boolean(
+    matchPath('/profile', location.pathname) || matchPath('/profile/settings', location.pathname),
+  );
   const deferSessionCheck = isPublicAuthRoute(location.pathname, location.search);
   useInitProfile();
 
@@ -33,7 +36,7 @@ export function App() {
     <>
       <Header />
 
-      <main>
+      <main data-compact-profile={isCompactProfile ? '' : undefined}>
         <AppRouter />
       </main>
 

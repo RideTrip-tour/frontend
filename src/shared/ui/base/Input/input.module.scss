@@ -8,10 +8,10 @@
 .inputLabel {
   font-size: 14px;
   font-weight: 400;
-  line-height: 20px;
+  line-height: var(--field-label-line-height, 20px);
   color: var(--input-label-color, #afb6bd);
   padding-left: 16px;
-  margin-bottom: 6px;
+  margin-bottom: var(--field-label-margin-bottom, 6px);
   width: 100%;
 }
 
@@ -28,7 +28,7 @@
 }
 
 .input {
-  padding: 16px;
+  padding: var(--input-control-padding, 16px);
   width: 100%;
 
   background: var(--input-bg);

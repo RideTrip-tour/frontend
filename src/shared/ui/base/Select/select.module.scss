@@ -7,10 +7,10 @@
 .selectLabel {
   font-size: 14px;
   font-weight: 400;
-  line-height: 20px;
+  line-height: var(--field-label-line-height, 20px);
   color: var(--select-label-color, #afb6bd);
   padding-left: 16px;
-  margin-bottom: 6px;
+  margin-bottom: var(--field-label-margin-bottom, 6px);
   width: 100%;
 }
 
@@ -38,7 +38,7 @@
   }
 
   &__trigger {
-    padding: 16px 20px;
+    padding: var(--select-control-padding, 16px 20px);
     background: var(--select-bg);
     border: 1px solid var(--select-border);
     border-radius: var(--radius-20);
@@ -60,6 +60,7 @@
     font-family: var(--text-font-family), sans-serif;
     font-size: var(--font-body-2-size);
     line-height: var(--text-line-height-20);
+    text-align: var(--select-value-text-align, inherit);
     letter-spacing: 0.24px;
     color: var(--select-text);
   }
@@ -85,7 +86,7 @@
     border-radius: var(--radius-20);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--select-option-gap, 12px);
     z-index: 1;
     box-shadow: var(--select-shadow);
   }
@@ -93,7 +94,9 @@
   &__option {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 8px;
+    min-height: var(--select-option-min-height, auto);
     cursor: pointer;
     padding: 0;
     border: 0;

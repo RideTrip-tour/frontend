@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 
 import {
@@ -23,6 +23,8 @@ import Planning from '@/pages/Home/Planning';
 import { Recommendations } from '@/pages/Home/Recommendations';
 import Welcome from '@/pages/Home/Welcome';
 import { loginRequest, registerRequest, forgotPasswordRequest } from '@/services/authService';
+
+import style from './HomePage.module.scss';
 
 type View =
   | 'login'
@@ -48,6 +50,7 @@ function HomePage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
+  const personalSelectionRef = useRef<HTMLDivElement>(null);
 
   const [view, setView] = useState<View>('none');
   const [isLoading, setIsLoading] = useState(false);
@@ -98,6 +101,14 @@ function HomePage() {
     void navigate('/', { replace: true });
   };
 
+  const handlePlanningCta = () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    personalSelectionRef.current?.scrollIntoView({
+      behavior: reducedMotion ? 'instant' : 'smooth',
+      block: 'center',
+    });
+  };
+
   const handleTestOpenView = (v: string) => {
     setView(v as View);
     setServerError('');
@@ -142,15 +153,17 @@ function HomePage() {
   return (
     <>
       <Welcome />
-      <Choice />
-      <Recommendations />
-      <Planning />
-      <PersonalSelection />
-      <Clients />
-
-      <PhotoBlock onClick={handlePhotoBlockCta} />
-
       <ScrollTopButton />
+
+      <div className={style.remainingSections}>
+        <Choice />
+        <Recommendations />
+        <Planning onCtaClick={handlePlanningCta} />
+        <PersonalSelection sectionRef={personalSelectionRef} />
+        <Clients />
+
+        <PhotoBlock onClick={handlePhotoBlockCta} />
+      </div>
 
       {showTestMenu && (
         <TestMenuModal

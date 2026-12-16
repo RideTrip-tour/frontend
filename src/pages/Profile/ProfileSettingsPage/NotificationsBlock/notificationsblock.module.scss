@@ -33,3 +33,38 @@
     gap: 20px;
   }
 }
+
+@media (width < 1440px) {
+  .notificationsblock {
+    gap: 12px;
+
+    &__group {
+      gap: 12px;
+    }
+
+    &__groupTitle {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &__toggles,
+    &__toggles--tight {
+      --toggle-row-gap: 8px;
+      --switch-width: 39px;
+      --switch-height: 24px;
+      --switch-knob-size: 20px;
+
+      gap: 12px;
+    }
+
+    &__checks {
+      --checkoption-gap: 12px;
+      --checkoption-line-height: 20px;
+      --checkbox-size: 20px;
+      --checkbox-radius: 3px;
+
+      width: 100%;
+    }
+  }
+}

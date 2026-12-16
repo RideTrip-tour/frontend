@@ -32,3 +32,32 @@
     color: var(--inforow-action-color);
   }
 }
+
+@media (width < 1440px) {
+  .inforow_compact {
+    gap: 8px;
+    font-size: var(--text-size-16);
+    line-height: var(--text-line-height-20);
+
+    .inforow__label {
+      font-size: inherit;
+      font-weight: var(--font-semi-bold);
+      overflow-wrap: anywhere;
+    }
+
+    .inforow__content {
+      gap: 16px;
+    }
+
+    .inforow__value {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .inforow__action {
+      flex-shrink: 0;
+      font: inherit;
+      font-weight: var(--font-semi-bold);
+    }
+  }
+}

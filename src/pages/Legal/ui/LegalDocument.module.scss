@@ -205,3 +205,176 @@
   border: none;
   border-top: 1px solid var(--color-gray);
 }
+
+@media (width < 1440px) {
+  :global(body):has(.page) {
+    min-width: 0;
+  }
+
+  .tableWrapper {
+    display: block;
+  }
+
+  .table {
+    width: 100%;
+
+    th,
+    td {
+      white-space: normal;
+    }
+
+    td:nth-child(1),
+    th:nth-child(1) {
+      width: 10%;
+    }
+
+    th:nth-child(2),
+    th:nth-child(3) {
+      width: auto;
+      max-width: none;
+    }
+  }
+
+  .tableStorage {
+    td:nth-child(1),
+    th:nth-child(1) {
+      width: 50%;
+    }
+  }
+}
+
+@media (768px <= width < 1440px) {
+  :global(#root):has(.page) > :global(header) {
+    > div {
+      width: calc(100% - 32px);
+    }
+
+    nav {
+      position: static;
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  :global(body):has(.page) {
+    background-color: #f5f7fa;
+  }
+
+  :global(#root) > :global(main) > div:has(> .page) {
+    padding-block: 0 !important; // PaddedLayout sets its padding inline.
+  }
+
+  .page {
+    min-height: 0;
+    padding: 12px 16px 0;
+    background: transparent;
+  }
+
+  .back {
+    margin-bottom: 8px;
+  }
+
+  .back .backLink {
+    min-height: 44px;
+    font-family: var(--text-font-family-3);
+  }
+
+  .document {
+    font-family: var(--text-font-family-3);
+    color: var(--color-gray-dark);
+    line-height: 1.25;
+    hyphens: auto;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .title,
+  .heading {
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  .title {
+    margin-bottom: 20px;
+  }
+
+  .updatedLine {
+    flex-wrap: wrap;
+    margin: 0 0 20px;
+  }
+
+  .label,
+  .date {
+    font: 500 20px/24px var(--text-font-family-3);
+    letter-spacing: 0.015em;
+  }
+
+  .date {
+    color: var(--color-red);
+  }
+
+  .heading {
+    margin: 20px 0;
+  }
+
+  .paragraph,
+  .subHeading,
+  .list,
+  .paragraph.paragraphBeforeList:has(+ ul) {
+    margin: 0 0 20px;
+  }
+
+  .paragraph,
+  .subHeading,
+  .listItem {
+    line-height: 20px;
+  }
+
+  .subHeading {
+    color: var(--color-gray-dark);
+  }
+
+  .tableWrapper {
+    margin: 20px 0;
+  }
+
+  .table {
+    font-size: 14px;
+    line-height: 18px;
+
+    th,
+    td {
+      border-color: var(--color-gray);
+      padding: 4px 5px;
+    }
+
+    th {
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
+
+  .tableStorage tbody tr:nth-child(odd) {
+    background: transparent;
+  }
+
+  .page[data-legal-document='privacy-consent'] {
+    .title {
+      margin-bottom: 24px;
+    }
+
+    .paragraph {
+      margin-bottom: 24px;
+      font-size: 20px;
+      line-height: 24px;
+    }
+
+    .paragraph:last-child {
+      margin-bottom: 0;
+    }
+  }
+}

@@ -199,3 +199,127 @@
     pointer-events: auto;
   }
 }
+
+@media (width < 1440px) {
+  .profilesteps {
+    gap: 20px;
+
+    &__row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    &__row--gap {
+      margin-bottom: 4px;
+    }
+
+    &__row--cities {
+      margin-bottom: 0;
+    }
+
+    &__field {
+      --field-label-line-height: 18px;
+      --field-label-margin-bottom: 0;
+      --input-border-default: var(--color-blue);
+      --input-control-padding: 14px 18px;
+      --select-control-padding: 15px 20px;
+      --select-value-text-align: left;
+
+      width: 100%;
+      min-width: 0;
+    }
+
+    &__consent {
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+
+    &__consent__text {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      line-height: 20px;
+
+      a {
+        font-family: inherit;
+      }
+    }
+
+    &__saveRow {
+      width: 100%;
+      margin-top: 20px;
+
+      > button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+        padding: 10px 16px;
+        border: 1px solid var(--color-blue);
+        background: var(--color-white);
+        color: var(--color-blue);
+        box-shadow: var(--shadow-4);
+
+        &:disabled {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    &__group--step2-block,
+    &__group--gap24 {
+      margin-bottom: 20px;
+    }
+
+    &__groupTitle {
+      font-family: var(--text-font-family-2);
+    }
+
+    &__pills > button {
+      --font-medium: 400;
+
+      max-width: 100%;
+      padding-inline: 12px;
+      opacity: 1;
+    }
+
+    &__group--step2-block &__pills > button {
+      padding-block: 6px;
+    }
+
+    &__divider,
+    &__divider--step2 {
+      margin-bottom: 20px;
+    }
+
+    &__levels {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__levelCard {
+      width: 100%;
+      min-height: 132px;
+      padding: 8px 8px 12px;
+    }
+
+    &__levelCard__text {
+      padding-inline-start: 10px;
+      gap: 0;
+    }
+
+    &__levelCard__bullet {
+      gap: 10px;
+    }
+
+    &__levelCard__dot {
+      width: 4px;
+      height: 4px;
+      margin-top: 8px;
+    }
+
+    &__quizlink {
+      margin-top: 20px;
+    }
+  }
+}

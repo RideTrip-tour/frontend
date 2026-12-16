@@ -5,8 +5,30 @@
 
 .horizontalcarousel__window {
   position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
   margin: 0 auto;
   overflow: hidden;
+}
+
+.horizontalcarousel__window--scrollable {
+  max-width: 100%;
+  container-type: inline-size;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+
+  .horizontalcarousel__item {
+    scroll-snap-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizontalcarousel__window--scrollable {
+    scroll-behavior: auto;
+  }
 }
 
 .horizontalcarousel__track {
