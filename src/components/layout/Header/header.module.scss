@@ -1,0 +1,201 @@
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 999;
+  margin-top: 62px;
+
+  // Стили для главной страницы
+  &_home {
+    position: absolute;
+    top: 62px;
+    left: 0;
+    margin-top: 0;
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    width: 1440px;
+    flex-shrink: 0;
+    border-radius: 50px;
+    padding: 10px 24px;
+
+    // Стили для главной страницы
+    &_home {
+      border: solid 1px var(--color-white-30);
+      backdrop-filter: blur(10px);
+    }
+
+    // Стили для всех остальных страниц
+    &_default {
+      background: #ffffff;
+      border: solid 1px #ffffff4d;
+      box-shadow: 0px 4px 10px 2px #1e4d8f1a;
+      backdrop-filter: none;
+    }
+  }
+
+  &__logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 48px;
+    text-transform: uppercase;
+
+    // Стили для главной страницы
+    &_home {
+      color: var(--White, #ffffff);
+    }
+
+    // Стили для всех остальных страниц
+    &_default {
+      color: #1e4d8f;
+    }
+  }
+
+  &__nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    // Стили для главной страницы
+    &_home {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    // Стили для всех остальных страниц
+    &_default {
+      background: #ffffff4d;
+    }
+  }
+}
+
+.profileButton {
+  font-family: var(--text-font-family-2);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 1439px) {
+  .header__inner_home {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .header_home {
+    top: 16px;
+  }
+
+  .header__inner_home {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    height: auto;
+    padding: 8px;
+    border-radius: var(--radius-24);
+
+    button {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  .header__logo_home {
+    padding-left: 8px;
+    font-size: 24px;
+    line-height: 44px;
+  }
+
+  .header__nav_home {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    border-radius: var(--radius-20);
+
+    a {
+      min-height: 44px;
+      padding-inline: 4px;
+      font-size: 14px;
+      text-align: center;
+    }
+  }
+}
+
+@media (max-width: 540px) {
+  .header__nav_home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    a {
+      padding: 4px 2px;
+      font-size: 13px;
+      letter-spacing: normal;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .header_home {
+    top: max(16px, env(safe-area-inset-top));
+  }
+
+  .header__inner_home {
+    padding: 8px 10px;
+  }
+
+  .header__logo_home {
+    padding-left: 4px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+.desktopActions {
+  display: contents;
+}
+
+@media (max-width: 767px) {
+  .header_default {
+    justify-content: flex-start;
+    margin-top: 16px;
+    padding-inline: 16px;
+  }
+
+  .header__inner {
+    display: flex;
+    width: calc(100vw - 32px);
+    height: 44px;
+    padding: 0 8px 0 12px;
+    border-radius: 32px;
+  }
+
+  .header__logo {
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .header__nav,
+  .desktopActions {
+    display: none;
+  }
+}

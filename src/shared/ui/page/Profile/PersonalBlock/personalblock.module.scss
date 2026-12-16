@@ -1,0 +1,134 @@
+.personalblock {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  width: 100%;
+  padding: 32px 40px;
+  gap: 32px;
+  background: #ffffff;
+  box-shadow: 0px 4px 10px #1e4d8f1a;
+  border-radius: 40px;
+
+  &__header {
+    align-self: stretch;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__header__text {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__header__title {
+    color: var(--personalblock-title-color);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: 0.27px;
+  }
+
+  &__header__subtitle {
+    color: var(--personalblock-subtitle-color);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.24px;
+  }
+
+  &__header__edit {
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  &__header__edit__text {
+    color: var(--personalblock-edit-color);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: 0.24px;
+  }
+
+  &__header__edit__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--personalblock-edit-color);
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (width < 1440px) {
+  .personalblock {
+    padding: 32px 16px;
+    gap: 0;
+    border-radius: 20px;
+    box-shadow:
+      0 4px 8px var(--color-blue-dark-1-10),
+      0 2px 6px var(--color-blue-dark-1-10);
+
+    &__header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px 8px;
+      margin-bottom: 4px;
+    }
+
+    &__header__text {
+      display: contents;
+    }
+
+    &__header__title {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 20px;
+    }
+
+    &__header__subtitle {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      max-width: 33ch;
+    }
+
+    &__header__edit {
+      grid-column: 2;
+      grid-row: 1;
+      justify-content: center;
+      position: relative;
+      border-radius: 50%;
+      background: var(--color-white);
+      box-shadow: var(--shadow-4);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -10px;
+      }
+    }
+
+    &__header__edit__text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    &__header__edit__icon svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
