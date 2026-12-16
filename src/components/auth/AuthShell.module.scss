@@ -17,8 +17,9 @@
 
 .modal {
   position: relative;
-  width: 620px;
+  width: min(620px, 100%);
   min-height: 672px;
+  max-height: 100%;
   padding: var(--auth-padding, 122px 130px);
   border: 1px solid #0e68d4;
   border-radius: 40px;
@@ -70,8 +71,6 @@
   min-width: 0;
   overflow: hidden;
 
-  // Keep the page layout behind the dialog inside the clipped body.
-  // Delete after add adaptive for page
   > :global(#root) {
     min-width: var(--page-min-width);
   }
@@ -99,6 +98,7 @@
       position: relative;
       z-index: 0;
       flex: 1;
+      min-height: 0;
       overflow: auto;
       overflow-wrap: anywhere;
       overscroll-behavior: contain;
@@ -162,8 +162,8 @@
 
     .title {
       margin-bottom: 53px;
-      font-size: 18px;
       line-height: 22px;
+      font-size: 22px;
     }
   }
 }
