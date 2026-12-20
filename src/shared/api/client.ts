@@ -22,7 +22,6 @@ type RetryConfig = InternalAxiosRequestConfig &
   };
 
 type PendingRefresh = {
-  version: number;
   notifyErrors: boolean;
   promise: Promise<void>;
 };
@@ -41,7 +40,11 @@ export const apiClient = axios.create(clientConfig);
 // Refresh не проходит через interceptor основного клиента.
 const refreshClient = axios.create(clientConfig);
 
-let pendingRefresh: PendingRefresh | null = null;
+const pendingRefreshes = new Map<number, PendingRefresh>();
+
+export async function waitForSessionRefreshes(): Promise<void> {
+  await Promise.allSettled(Array.from(pendingRefreshes.values(), (refresh) => refresh.promise));
+}
 
 const withoutRefresh = new Set([
   '/auth/login',
@@ -102,14 +105,14 @@ function isTechnicalError(error: ReturnType<typeof normalizeAxiosError>): boolea
 function refreshSession(config: RetryConfig): Promise<void> {
   const version = config.sessionVersion ?? getSessionVersion();
   const notifyErrors = shouldNotifyErrors(config);
+  const pendingRefresh = pendingRefreshes.get(version);
 
-  if (pendingRefresh?.version === version) {
+  if (pendingRefresh) {
     pendingRefresh.notifyErrors ||= notifyErrors;
     return pendingRefresh.promise;
   }
 
   const refresh: PendingRefresh = {
-    version,
     notifyErrors,
     promise: Promise.resolve(),
   };
@@ -131,12 +134,10 @@ function refreshSession(config: RetryConfig): Promise<void> {
       throw apiError;
     })
     .finally(() => {
-      if (pendingRefresh === refresh) {
-        pendingRefresh = null;
-      }
+      pendingRefreshes.delete(version);
     });
 
-  pendingRefresh = refresh;
+  pendingRefreshes.set(version, refresh);
   return refresh.promise;
 }
 
