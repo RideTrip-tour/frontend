@@ -1,1 +1,1 @@
-export { default } from './DeleteAccountModal.tsx';
+export { default, DeleteAccountSuccessModal } from './DeleteAccountModal.tsx';

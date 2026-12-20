@@ -15,9 +15,11 @@ type AuthState = {
   user: CurrentUser | null;
   isAuth: boolean;
   authStatus: AuthStatus;
+  accountDeleted: boolean;
 
   setUser: (user: CurrentUser) => void;
-  logout: () => void;
+  logout: (reason?: 'account-deleted') => void;
+  dismissAccountDeletion: () => void;
   checkAuth: () => Promise<CurrentUser | null>;
 };
 
@@ -30,6 +32,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   isAuth: false,
   authStatus: 'idle',
+  accountDeleted: false,
 
   setUser: (user) => {
     advanceSessionVersion();
@@ -39,10 +42,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       user,
       isAuth: true,
       authStatus: 'authenticated',
+      accountDeleted: false,
     });
   },
 
-  logout: () => {
+  logout: (reason) => {
     advanceSessionVersion();
     pendingAuthCheck = null;
 
@@ -50,8 +54,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       user: null,
       isAuth: false,
       authStatus: 'anonymous',
+      accountDeleted: reason === 'account-deleted',
     });
   },
+
+  dismissAccountDeletion: () => set({ accountDeleted: false }),
 
   checkAuth: () => {
     const transition = getPendingSessionTransition();
