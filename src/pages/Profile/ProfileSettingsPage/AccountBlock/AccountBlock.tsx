@@ -3,8 +3,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { getAuthApiErrorMessage } from '@/features/auth/lib/getAuthApiErrorMessage';
-import { logoutRequest } from '@/services/authService';
-import { deleteMyProfileRequest } from '@/services/profileService';
+import {
+  deleteAccountRequest,
+  IncorrectAccountPasswordError,
+  logoutRequest,
+} from '@/services/authService';
 import SectionHeader from '@/shared/ui/base/SectionHeader';
 import DeleteAccountModal from '@/shared/ui/compose/Modals/DeleteAccountModal';
 import LogoutConfirmModal from '@/shared/ui/compose/Modals/LogoutConfirmModal';
@@ -18,7 +21,8 @@ import './variables.css';
 function AccountBlock() {
   const navigate = useNavigate();
   const reset = useProfileStore((s) => s.reset);
-  const userEmail = useProfileStore((s) => s.userEmail);
+  const userEmail = useAuthStore((s) => s.user?.email ?? '');
+  const userId = useAuthStore((s) => s.user?.id);
   const logout = useAuthStore((s) => s.logout);
 
   const [isLogoutOpen, setIsLogoutOpen] = useState(false);
@@ -40,19 +44,19 @@ function AccountBlock() {
     void navigate('/login');
   };
 
-  const handleDelete = async () => {
-    setError('');
-    setIsLoading(true);
+  const handleDelete = async (password: string) => {
     try {
-      await deleteMyProfileRequest();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Ошибка сервера');
-      setIsLoading(false);
-      return;
+      await deleteAccountRequest(password);
+    } catch (error) {
+      if (error instanceof IncorrectAccountPasswordError) {
+        return { message: 'Пароль введён неверно', password: true };
+      }
+
+      return { message: getAuthApiErrorMessage(error) };
     }
     reset();
-    logout();
-    void navigate('/login');
+    logout('account-deleted');
+    void navigate('/', { replace: true });
   };
 
   return (
@@ -86,16 +90,13 @@ function AccountBlock() {
               <button
                 type="button"
                 className={style.accountblock__deleteText}
-                onClick={() => {
-                  setError('');
-                  setIsDeleteOpen(true);
-                }}
+                onClick={() => setIsDeleteOpen(true)}
               >
                 Удалить аккаунт
               </button>
               <span className={style.accountblock__warning}>
-                После удаления вся информация об учётной записи будет стёрта. Восстановить её будет
-                невозможно.
+                После удаления аккаунта у вас будет 14 дней на его восстановление. Затем данные
+                будут удалены безвозвратно.
               </span>
             </div>
           </div>
@@ -115,15 +116,10 @@ function AccountBlock() {
       />
 
       <DeleteAccountModal
+        key={`${userId ?? ''}:${userEmail}`}
         isOpen={isDeleteOpen}
         expectedEmail={userEmail}
-        isLoading={isLoading}
-        serverError={error}
-        onClose={() => {
-          setError('');
-          setIsLoading(false);
-          setIsDeleteOpen(false);
-        }}
+        onClose={() => setIsDeleteOpen(false)}
         onConfirm={handleDelete}
       />
     </PageSection>

@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store';
 
 export function ProtectedRoute() {
   const authStatus = useAuthStore((state) => state.authStatus);
+  const accountDeleted = useAuthStore((state) => state.accountDeleted);
   const checkAuth = useAuthStore((state) => state.checkAuth);
   const location = useLocation();
 
@@ -31,9 +32,9 @@ export function ProtectedRoute() {
   if (authStatus === 'anonymous') {
     return (
       <Navigate
-        to="/?auth=login"
+        to={accountDeleted ? '/' : '/?auth=login'}
         replace
-        state={{ from: location }}
+        state={accountDeleted ? undefined : { from: location }}
       />
     );
   }

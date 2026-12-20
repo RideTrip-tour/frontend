@@ -5,10 +5,13 @@ import { AppRouter } from '@/app/router';
 import { Header, Footer } from '@/components';
 import { isPublicAuthRoute } from '@/features/auth/model/authRoutes';
 import { useInitProfile } from '@/hooks';
+import { DeleteAccountSuccessModal } from '@/shared/ui/compose/Modals/DeleteAccountModal';
 import { useAuthStore } from '@/store';
 
 export function App() {
   const checkAuth = useAuthStore((s) => s.checkAuth);
+  const accountDeleted = useAuthStore((s) => s.accountDeleted);
+  const dismissAccountDeletion = useAuthStore((s) => s.dismissAccountDeletion);
   const location = useLocation();
   const isCompactProfile = Boolean(
     matchPath('/profile', location.pathname) || matchPath('/profile/settings', location.pathname),
@@ -41,6 +44,10 @@ export function App() {
       </main>
 
       <Footer />
+      <DeleteAccountSuccessModal
+        isOpen={accountDeleted && location.pathname === '/'}
+        onClose={dismissAccountDeletion}
+      />
     </>
   );
 }
