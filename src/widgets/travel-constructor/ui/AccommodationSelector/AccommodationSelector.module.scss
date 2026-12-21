@@ -135,6 +135,11 @@
     outline: 3px solid rgba(14, 104, 212, 0.22);
     outline-offset: 2px;
   }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
 }
 
 .chipSelected {
@@ -264,6 +269,18 @@
   height: 200px;
   border-radius: 8px;
   object-fit: cover;
+}
+
+.imagePlaceholder {
+  display: grid;
+  place-items: center;
+  color: #5f6c7b;
+  background: #f6f7f8;
+
+  svg {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 .favoriteButton {
@@ -414,5 +431,9 @@
 
 .emptyStateWrapper {
   min-height: 250px;
+  color: #5f6c7b;
+}
+
+.loadError {
   color: #5f6c7b;
 }

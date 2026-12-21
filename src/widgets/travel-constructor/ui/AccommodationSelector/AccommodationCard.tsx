@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useState } from 'react';
 
-import { LikeIcon, LikeFilledIcon } from '@/assets/icons/constructor';
+import { HotelIcon, LikeIcon, LikeFilledIcon } from '@/assets/icons/constructor';
 import type { AccommodationOption } from '@/entities/accommodation';
 import { priceFormatter } from '@/widgets/travel-constructor/lib/formatters';
 
@@ -13,8 +13,16 @@ interface AccommodationCardProps {
   onSelect: (option: AccommodationOption) => void;
 }
 
-export function AccommodationCard({ option, isSelected, onSelect }: AccommodationCardProps) {
+export function AccommodationCard({
+  option,
+  isSelected,
+  onSelect,
+}: Readonly<AccommodationCardProps>) {
   const [isFavorite, setIsFavorite] = useState(false);
+  const [failedImage, setFailedImage] = useState<string>();
+  const price = option.offerPrice?.value ?? option.pricePerNight;
+  const currency = option.offerPrice ? option.offerPrice.currency : 'RUB';
+  const currencyLabel = currency === 'RUB' ? '₽' : currency;
 
   return (
     <article
@@ -23,11 +31,22 @@ export function AccommodationCard({ option, isSelected, onSelect }: Accommodatio
       })}
     >
       <div className={styles.imageWrapper}>
-        <img
-          alt={option.imageAlt}
-          className={styles.image}
-          src={option.image}
-        />
+        {option.image && option.image !== failedImage ? (
+          <img
+            alt={option.imageAlt}
+            className={styles.image}
+            onError={() => setFailedImage(option.image)}
+            src={option.image}
+          />
+        ) : (
+          <div
+            aria-label="Фото недоступно"
+            className={`${styles.image} ${styles.imagePlaceholder}`}
+            role="img"
+          >
+            <HotelIcon aria-hidden="true" />
+          </div>
+        )}
 
         <button
           aria-label={
@@ -57,7 +76,7 @@ export function AccommodationCard({ option, isSelected, onSelect }: Accommodatio
             >
               ★
             </span>
-            <strong>{option.rating.toFixed(2)}</strong>
+            <strong>{option.rating?.toFixed(2) ?? '—'}</strong>
             <span className={styles.count}>{option.reviews} отзывов</span>
           </p>
         </h4>
@@ -77,8 +96,14 @@ export function AccommodationCard({ option, isSelected, onSelect }: Accommodatio
 
         <div className={styles.footer}>
           <div className={styles.price}>
-            <span>от</span>
-            <strong>{priceFormatter.format(option.pricePerNight)} ₽</strong>
+            {price === null ? (
+              <span>Цена уточняется</span>
+            ) : (
+              <strong>
+                {priceFormatter.format(price)}
+                {currencyLabel ? ` ${currencyLabel}` : ''}
+              </strong>
+            )}
           </div>
 
           <button

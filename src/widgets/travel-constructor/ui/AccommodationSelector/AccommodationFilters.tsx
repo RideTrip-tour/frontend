@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 
+import type { AccommodationOption } from '@/entities/accommodation';
 import {
   EXPANDED_FILTER_GROUPS,
   LOCATION_FILTERS,
@@ -16,12 +17,13 @@ import { FilterGroup } from './FilterGroup';
 import styles from './AccommodationSelector.module.scss';
 
 interface AccommodationFiltersProps {
+  accommodations: readonly AccommodationOption[];
   minPrice: number;
   maxPrice: number;
-  locationFilters: string[];
+  locationFilters: readonly string[];
   ratingFilter: RatingFilter;
-  amenityFilters: string[];
-  expandedFilters: string[];
+  amenityFilters: readonly string[];
+  expandedFilters: readonly string[];
   showAdditionalAmenities: boolean;
   onMinPriceChange: (value: number) => void;
   onMaxPriceChange: (value: number) => void;
@@ -33,6 +35,7 @@ interface AccommodationFiltersProps {
 }
 
 export function AccommodationFilters({
+  accommodations,
   minPrice,
   maxPrice,
   locationFilters,
@@ -47,7 +50,7 @@ export function AccommodationFilters({
   onAmenityToggle,
   onExpandedFilterToggle,
   onToggleAdditionalAmenities,
-}: AccommodationFiltersProps) {
+}: Readonly<AccommodationFiltersProps>) {
   return (
     <>
       <section
@@ -58,7 +61,7 @@ export function AccommodationFilters({
           className={styles.filterTitle}
           id="price-title"
         >
-          Цена за ночь
+          Цена предложения
         </h3>
         <div className={styles.priceValues}>
           <span>{priceFormatter.format(minPrice)} ₽</span>
@@ -76,7 +79,7 @@ export function AccommodationFilters({
             }}
           />
           <input
-            aria-label="Минимальная цена за ночь"
+            aria-label="Минимальная цена предложения"
             className={styles.rangeInput}
             max={MAX_PRICE}
             min="0"
@@ -89,7 +92,7 @@ export function AccommodationFilters({
             value={minPrice}
           />
           <input
-            aria-label="Максимальная цена за ночь"
+            aria-label="Максимальная цена предложения"
             className={styles.rangeInput}
             max={MAX_PRICE}
             min="0"
@@ -105,6 +108,7 @@ export function AccommodationFilters({
       </section>
 
       <FilterGroup
+        availableOptions={accommodations.flatMap((option) => option.locations)}
         onToggle={onLocationToggle}
         options={LOCATION_FILTERS}
         selectedOptions={locationFilters}
@@ -131,6 +135,7 @@ export function AccommodationFilters({
       </section>
 
       <FilterGroup
+        availableOptions={accommodations.flatMap((option) => option.amenities)}
         onToggle={onAmenityToggle}
         options={PRIMARY_AMENITIES}
         selectedOptions={amenityFilters}
@@ -141,6 +146,7 @@ export function AccommodationFilters({
         <div className={styles.expandedFilters}>
           {EXPANDED_FILTER_GROUPS.map((group) => (
             <FilterGroup
+              availableOptions={accommodations.flatMap((option) => option.expandedFilters)}
               key={group.title}
               onToggle={onExpandedFilterToggle}
               options={group.options}

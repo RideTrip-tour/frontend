@@ -17,6 +17,7 @@ import { formatGuestSummary } from '@/widgets/travel-constructor/lib/guestSummar
 import { formatSelectionSummary } from '@/widgets/travel-constructor/lib/selectionSummary';
 import { useConstructor } from '@/widgets/travel-constructor/model/constructorStore';
 import type { ConstructorSelectionId } from '@/widgets/travel-constructor/model/types';
+import { useAccommodationSearch } from '@/widgets/travel-constructor/model/useAccommodationSearch';
 import { useCitySearch } from '@/widgets/travel-constructor/model/useCitySearch';
 import { useLocationReferences } from '@/widgets/travel-constructor/model/useLocationReferences';
 
@@ -74,6 +75,13 @@ export function TravelConstructor() {
   const [showAdditional, setShowAdditional] = useState(
     activeSelectorId !== null && ['people', 'level', 'additional'].includes(activeSelectorId),
   );
+  const accommodationSearch = useAccommodationSearch({
+    enabled: openItems.hotel,
+    destination: selectedResort?.cityName ?? toCity?.name ?? toCountry?.name,
+    departureDate,
+    returnDate,
+    adults: people?.adults ?? 1,
+  });
   const {
     cities: departureCities,
     countries,
@@ -241,8 +249,10 @@ export function TravelConstructor() {
       isComplete: Boolean(accommodation),
       children: (
         <AccommodationSelector
+          onRetry={accommodationSearch.retry}
           onSelect={setAccommodation}
           selectedAccommodationId={accommodation?.id ?? null}
+          state={accommodationSearch.state}
         />
       ),
     },

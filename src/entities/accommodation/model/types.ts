@@ -15,11 +15,10 @@ export interface Accommodation {
 }
 
 export interface AccommodationOption extends Accommodation {
-  pricePerNight: number;
+  offerPrice?: { value: number; currency?: string };
   location: string;
-  image: string;
+  image?: string;
   imageAlt: string;
-  rating: number;
   reviews: number;
   locations: string[];
   amenities: string[];
