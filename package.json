@@ -20,7 +20,8 @@
     "api:generate": "orval",
     "api:auth": "orval --project auth",
     "api:locations": "orval --project locations",
-    "api:profile": "orval --project profile"
+    "api:profile": "orval --project profile",
+    "api:accommodations": "orval --project accommodations"
   },
   "dependencies": {
     "@iconify/react": "^6.0.2",
