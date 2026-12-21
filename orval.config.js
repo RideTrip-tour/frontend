@@ -35,4 +35,12 @@ export default defineConfig({
       client: 'axios',
     },
   },
+
+  accommodations: {
+    input: `${API}/api/accommodations/openapi.json`,
+    output: {
+      target: './src/shared/api/generated/accommodations/accommodations.ts',
+      client: 'axios',
+    },
+  },
 });

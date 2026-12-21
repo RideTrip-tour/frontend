@@ -8,11 +8,9 @@ import { AccommodationCard } from './AccommodationCard';
 import styles from './AccommodationSelector.module.scss';
 
 interface AccommodationResultsProps {
-  accommodations: AccommodationOption[];
+  accommodations: readonly AccommodationOption[];
   selectedAccommodationId: string | null;
   hasNoAvailableRooms: boolean;
-  hasActiveFilters: boolean;
-  resultCount: number;
   onSelect: (accommodation: AccommodationOption) => void;
   onOpenMap: () => void;
 }
@@ -21,11 +19,9 @@ export function AccommodationResults({
   accommodations,
   selectedAccommodationId,
   hasNoAvailableRooms,
-  hasActiveFilters,
-  resultCount,
   onSelect,
   onOpenMap,
-}: AccommodationResultsProps) {
+}: Readonly<AccommodationResultsProps>) {
   return (
     <>
       <div
@@ -33,7 +29,7 @@ export function AccommodationResults({
       >
         {accommodations.length > 0 && (
           <h3 className={styles.resultsTitle}>
-            Найдено {hasActiveFilters ? formatResultCount(resultCount) : `${resultCount} отелей`}
+            Найдено {formatResultCount(accommodations.length)}
           </h3>
         )}
         <button

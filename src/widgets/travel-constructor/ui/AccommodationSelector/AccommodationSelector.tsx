@@ -1,20 +1,13 @@
 import { useMemo, useState } from 'react';
 
-import {
-  MOCK_ACCOMMODATIONS,
-  type Accommodation,
-  type AccommodationOption,
-} from '@/entities/accommodation';
+import type { Accommodation } from '@/entities/accommodation';
 import { SearchInput } from '@/shared/ui/base/SearchInput';
 import {
   MAX_PRICE,
   RATING_FILTERS,
   type RatingFilter,
 } from '@/widgets/travel-constructor/config/accommodationFilters';
-import {
-  MOCK_TOTAL_ACCOMMODATION_COUNT,
-  UNAVAILABLE_SEARCH_QUERIES,
-} from '@/widgets/travel-constructor/mocks/accommodationScenarios';
+import type { AccommodationSearchState } from '@/widgets/travel-constructor/model/useAccommodationSearch';
 import { AccommodationMapModal } from '@/widgets/travel-constructor/ui/AccommodationMapModal';
 
 import { AccommodationFilters } from './AccommodationFilters';
@@ -25,7 +18,8 @@ import styles from './AccommodationSelector.module.scss';
 interface AccommodationSelectorProps {
   selectedAccommodationId: string | null;
   onSelect: (accommodation: Accommodation) => void;
-  options?: readonly AccommodationOption[];
+  state: AccommodationSearchState;
+  onRetry: () => void;
   isMapAvailable?: boolean;
   availabilityStatus?: 'available' | 'no-rooms';
 }
@@ -39,10 +33,11 @@ function toggleValue(values: string[], value: string): string[] {
 export function AccommodationSelector({
   selectedAccommodationId,
   onSelect,
-  options = MOCK_ACCOMMODATIONS,
+  state,
+  onRetry,
   isMapAvailable = true,
   availabilityStatus = 'available',
-}: AccommodationSelectorProps) {
+}: Readonly<AccommodationSelectorProps>) {
   const [searchQuery, setSearchQuery] = useState('');
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(MAX_PRICE);
@@ -52,23 +47,31 @@ export function AccommodationSelector({
   const [expandedFilters, setExpandedFilters] = useState<string[]>([]);
   const [showAdditionalAmenities, setShowAdditionalAmenities] = useState(false);
   const [isMapOpen, setIsMapOpen] = useState(false);
-
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase('ru-RU');
-  const hasNoAvailableRooms =
-    availabilityStatus === 'no-rooms' ||
-    UNAVAILABLE_SEARCH_QUERIES.some((query) => normalizedQuery.includes(query));
+  const hasNoAvailableRooms = availabilityStatus === 'no-rooms';
+  const minRating =
+    ratingFilter === RATING_FILTERS[0]
+      ? undefined
+      : Number.parseFloat(ratingFilter.replace(',', '.'));
 
   const filteredAccommodations = useMemo(() => {
-    if (hasNoAvailableRooms) {
+    if (hasNoAvailableRooms || state.status !== 'success') {
       return [];
     }
 
-    return options.filter((option) => {
+    return state.options.filter((option) => {
       const matchesSearch =
         !normalizedQuery ||
         option.name.toLocaleLowerCase('ru-RU').includes(normalizedQuery) ||
         option.location.toLocaleLowerCase('ru-RU').includes(normalizedQuery);
-      const matchesPrice = option.pricePerNight >= minPrice && option.pricePerNight <= maxPrice;
+      const price = option.offerPrice?.value ?? option.pricePerNight;
+      const isRublePrice = !option.offerPrice || option.offerPrice.currency === 'RUB';
+      const matchesPrice =
+        (minPrice === 0 && maxPrice === MAX_PRICE) ||
+        (price !== null &&
+          isRublePrice &&
+          price >= minPrice &&
+          (maxPrice === MAX_PRICE || price <= maxPrice));
       const matchesLocation =
         locationFilters.length === 0 ||
         locationFilters.every((filter) => option.locations.includes(filter));
@@ -79,10 +82,7 @@ export function AccommodationSelector({
         expandedFilters.length === 0 ||
         expandedFilters.every((filter) => option.expandedFilters.includes(filter));
       const matchesRating =
-        ratingFilter === RATING_FILTERS[0] ||
-        (ratingFilter === '4,5 и выше' && option.rating >= 4.5) ||
-        (ratingFilter === '4 и выше' && option.rating >= 4) ||
-        (ratingFilter === '3 и выше' && option.rating >= 3);
+        minRating === undefined || (option.rating !== undefined && option.rating >= minRating);
 
       return (
         matchesSearch &&
@@ -100,31 +100,15 @@ export function AccommodationSelector({
     locationFilters,
     maxPrice,
     minPrice,
+    minRating,
     normalizedQuery,
-    options,
-    ratingFilter,
+    state,
   ]);
-
-  const hasActiveFilters = Boolean(
-    normalizedQuery ||
-    minPrice > 0 ||
-    maxPrice < MAX_PRICE ||
-    locationFilters.length ||
-    amenityFilters.length ||
-    expandedFilters.length ||
-    ratingFilter !== RATING_FILTERS[0],
-  );
-  const resultCount = hasActiveFilters
-    ? filteredAccommodations.length
-    : MOCK_TOTAL_ACCOMMODATION_COUNT;
 
   const selectAccommodation = (option: Accommodation) => {
     onSelect({
       ...option,
-      minRating:
-        ratingFilter === RATING_FILTERS[0]
-          ? undefined
-          : Number.parseFloat(ratingFilter.replace(',', '.')),
+      minRating,
     });
   };
 
@@ -140,6 +124,7 @@ export function AccommodationSelector({
       />
 
       <AccommodationFilters
+        accommodations={state.status === 'success' ? state.options : []}
         amenityFilters={amenityFilters}
         expandedFilters={expandedFilters}
         locationFilters={locationFilters}
@@ -158,15 +143,29 @@ export function AccommodationSelector({
         showAdditionalAmenities={showAdditionalAmenities}
       />
 
-      <AccommodationResults
-        accommodations={filteredAccommodations}
-        hasActiveFilters={hasActiveFilters}
-        hasNoAvailableRooms={hasNoAvailableRooms}
-        onOpenMap={() => setIsMapOpen(true)}
-        onSelect={selectAccommodation}
-        resultCount={resultCount}
-        selectedAccommodationId={selectedAccommodationId}
-      />
+      {state.status === 'idle' && <p role="status">Выберите направление поездки.</p>}
+      {state.status === 'loading' && <p role="status">Загружаем отели…</p>}
+      {state.status === 'error' && (
+        <div className={styles.loadError}>
+          <p role="alert">{state.message}</p>
+          <button
+            className={styles.moreButton}
+            onClick={onRetry}
+            type="button"
+          >
+            Повторить
+          </button>
+        </div>
+      )}
+      {state.status === 'success' && (
+        <AccommodationResults
+          accommodations={filteredAccommodations}
+          hasNoAvailableRooms={hasNoAvailableRooms}
+          onOpenMap={() => setIsMapOpen(true)}
+          onSelect={selectAccommodation}
+          selectedAccommodationId={selectedAccommodationId}
+        />
+      )}
 
       <AccommodationMapModal
         isMapAvailable={isMapAvailable}

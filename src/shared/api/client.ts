@@ -14,6 +14,7 @@ import { normalizeAxiosError } from './errors';
 export type SessionRequestOptions = {
   authContext?: 'bootstrap' | 'form';
   sessionVersion?: number;
+  skipSessionRefresh?: boolean;
 };
 
 type RetryConfig = InternalAxiosRequestConfig &
@@ -173,6 +174,7 @@ apiClient.interceptors.response.use(
       original &&
       apiError.status === 401 &&
       !original._retry &&
+      !original.skipSessionRefresh &&
       canRefresh(original.url) &&
       !getPendingSessionTransition()
     ) {
