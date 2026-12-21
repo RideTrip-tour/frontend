@@ -1,0 +1,466 @@
+.skillquiz {
+  width: 458px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  &__wrapper {
+    width: 100%;
+    overflow: hidden;
+    transition: height 300ms ease;
+  }
+
+  &__body {
+    width: 100%;
+
+    &--enter {
+      animation: skillquiz-enter 300ms ease forwards;
+    }
+
+    &--exit {
+      animation: skillquiz-exit 300ms ease forwards;
+    }
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+
+    &__texts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__title {
+      color: #1a1a1a;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    &__subtitle {
+      color: #5f6c7b;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 15px;
+    }
+  }
+
+  &__question {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+
+    &__counter {
+      color: #0e68d4;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    &__text {
+      color: #1a1a1a;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    &__options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &__radio {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #afb6bd;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      transition: all 0.15s ease;
+
+      &--selected {
+        border-color: #0e68d4;
+        background: #0e68d4;
+      }
+
+      &__dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+      }
+    }
+
+    &__label {
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 16px;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+  }
+
+  &__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+
+    &__gif {
+      width: 155px;
+      height: 155px;
+      object-fit: contain;
+    }
+  }
+
+  &__loadingtext {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &__title {
+      color: #0e68d4;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    &__subtitle {
+      color: #5f6c7b;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 15px;
+    }
+  }
+
+  &__loadingbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 280px;
+
+    &__track {
+      width: 100%;
+      height: 14px;
+      background: rgba(14, 104, 212, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    &__fill {
+      height: 100%;
+      background: #0e68d4;
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    &__label {
+      color: #5f6c7b;
+      font-size: 13px;
+      font-family: var(--text-font-family), sans-serif;
+    }
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+
+    &__header {
+      text-align: center;
+    }
+
+    &__subtitle {
+      color: rgba(26, 26, 26, 0.8);
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    &__level {
+      color: #1a1a1a;
+      font-family: var(--text-font-family), sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    &__formats {
+      &__title {
+        color: #5f6c7b;
+        font-family: var(--text-font-family), sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-family: var(--text-font-family), sans-serif;
+        font-size: 15px;
+        color: #1a1a1a;
+      }
+
+      &__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      &__icon {
+        color: #0e68d4;
+        flex-shrink: 0;
+        font-size: 16px;
+        margin-top: 2px;
+      }
+
+      &__highlight {
+        margin-top: 2px;
+      }
+
+      &__accent {
+        color: #0e68d4;
+        font-weight: 600;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+
+      &__note {
+        color: #5f6c7b;
+        font-size: 13px;
+        font-family: var(--text-font-family), sans-serif;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #0e68d4;
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    padding: 13px 36px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: var(--text-font-family), sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &--disabled {
+      background: #b0bec5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@media (max-width: 820px) {
+  dialog:has(.skillquiz) {
+    padding: 16px;
+  }
+
+  dialog > div:has(.skillquiz) {
+    display: block;
+    width: min(320px, 100%);
+    height: 408px;
+    max-height: calc(100dvh - 32px);
+    padding: 32px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 20px;
+    outline: none;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #0e68d4,
+      0 4px 16px rgba(14, 104, 212, 0.8);
+
+    > button {
+      z-index: 1;
+      top: 21px;
+      right: 7px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      color: #1a1a1a;
+
+      > * {
+        display: none;
+      }
+
+      &::before {
+        width: 14px;
+        height: 14px;
+        background: currentColor;
+        mask: url('@/assets/icons/close.svg') center / contain no-repeat;
+        content: '';
+      }
+    }
+  }
+
+  .skillquiz {
+    --text-font-family: var(--text-font-family-3);
+
+    width: 100%;
+
+    &__intro {
+      justify-content: center;
+      min-height: min(344px, calc(100dvh - 96px));
+
+      &__texts {
+        gap: 24px;
+      }
+
+      &__title {
+        letter-spacing: 0.3px;
+        line-height: 24px;
+      }
+
+      &__subtitle {
+        color: #1a1a1a;
+        font-size: 16px;
+        line-height: 20px;
+        text-wrap: balance;
+      }
+    }
+
+    &__question {
+      &__counter {
+        padding-inline: 38px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        line-height: 24px;
+      }
+
+      &__text {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 20px;
+      }
+
+      &__options {
+        gap: 4px;
+      }
+    }
+
+    &__option {
+      align-items: flex-start;
+      gap: 8px;
+      min-height: 28px;
+      padding-block: 4px;
+
+      &__label {
+        line-height: 20px;
+      }
+    }
+
+    &__button {
+      min-width: 120px;
+      min-height: 44px;
+      padding: 10px 24px;
+      font-size: 18px;
+      line-height: 24px;
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      &--disabled {
+        background: #5f6c7b;
+      }
+    }
+
+    &__actions > button {
+      min-width: 140px;
+    }
+
+    &__result {
+      gap: 20px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skillquiz__body {
+    animation: none;
+  }
+
+  .skillquiz__wrapper,
+  .skillquiz__loadingbar__fill,
+  .skillquiz__option__radio,
+  .skillquiz__button {
+    transition: none;
+  }
+}
+
+@keyframes skillquiz-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skillquiz-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}

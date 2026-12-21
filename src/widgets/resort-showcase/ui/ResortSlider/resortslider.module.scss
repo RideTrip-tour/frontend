@@ -1,0 +1,82 @@
+.resortsliderWrapper {
+  width: 100%;
+}
+
+.resortslider__controls {
+  width: min(100%, 1440px);
+  margin: 50px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.resortslider__buttons {
+  width: 72%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.resortslider__progressWrap {
+  width: 240px;
+  height: 16px;
+  border-radius: var(--radius-100);
+  background: rgba(95, 103, 123, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.resortslider__progressFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: var(--radius-100);
+  background: var(--color-blue);
+  transition: width var(--animation-speed-300) ease;
+}
+
+@media (max-width: 767px) {
+  .resortslider__controls {
+    margin-top: 8px;
+    padding-inline: 64px;
+  }
+
+  .resortslider__buttons {
+    width: min(100%, 360px);
+    gap: 16px;
+
+    button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 10px;
+      flex-shrink: 0;
+    }
+  }
+
+  .resortslider__progressWrap {
+    height: 8px;
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resortslider__progressFill {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  :global(body.home-page) {
+    .resortslider__controls {
+      margin-top: 0;
+      padding-inline: 16px;
+    }
+
+    .resortslider__progressWrap {
+      height: 12px;
+      background: #dfe7ef;
+    }
+  }
+}
