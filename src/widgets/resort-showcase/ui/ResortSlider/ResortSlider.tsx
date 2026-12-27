@@ -28,6 +28,7 @@ export const ResortSlider = ({ windowWidth = 1440, className, items }: ResortSli
             <IconButton
               icon="iconamoon:arrow-left-2"
               variant="pagination"
+              className={style.resortslider__button}
               ariaLabel="Предыдущий курорт"
               onClick={onPrevious}
               disabled={previousDisabled}
@@ -44,6 +45,7 @@ export const ResortSlider = ({ windowWidth = 1440, className, items }: ResortSli
               icon="iconamoon:arrow-right-2"
               variant="pagination"
               ariaLabel="Следующий курорт"
+              className={style.resortslider__button}
               onClick={onNext}
               disabled={nextDisabled}
             />
