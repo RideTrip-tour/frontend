@@ -46,6 +46,7 @@
   .resortslider__buttons {
     width: min(100%, 360px);
     gap: 16px;
+    justify-content: center;
 
     button {
       min-width: 44px;
@@ -55,8 +56,13 @@
     }
   }
 
+  .resortslider__button {
+    display: none;
+  }
+
   .resortslider__progressWrap {
-    height: 8px;
+    height: 16px;
+    max-width: 240px;
     flex: 1;
   }
 }
@@ -75,7 +81,6 @@
     }
 
     .resortslider__progressWrap {
-      height: 12px;
       background: #dfe7ef;
     }
   }

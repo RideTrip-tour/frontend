@@ -13,7 +13,7 @@ function Planning({ onCtaClick }: PlanningProps) {
         <div className={style.planning__content}>
           <div className={style.planning__header}>
             <h2 className={style.planning__title}>Всего три шага отделяют вас от поездки</h2>
-            <p className={style.planning__text}>Рассказываем, как это работает.</p>
+            <p className={style.planning__text}>Рассказываем, как это работает</p>
           </div>
 
           <Steps
