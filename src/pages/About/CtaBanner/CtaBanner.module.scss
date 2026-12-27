@@ -29,3 +29,27 @@
   font-weight: var(--font-medium);
   color: var(--color-gray-dark);
 }
+
+@media (max-width: 767px) {
+  .root {
+    width: 100%;
+    height: auto;
+    gap: 8px;
+    padding: 14px 20px 16px;
+    font-family: inherit;
+    background: #dce8f8;
+    border-radius: 20px;
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  .description {
+    max-width: 280px;
+    font-size: 18px;
+    line-height: 20px;
+  }
+}

@@ -11,3 +11,16 @@
 .item {
   display: flex;
 }
+
+@media (max-width: 1023px) {
+  .root {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
