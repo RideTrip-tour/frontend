@@ -1,4 +1,4 @@
-import { TelegramIcon } from '@/assets/icons/constructor';
+import { TelegramIcon } from '@/assets/icons/about';
 import { members } from '@/entities/team-member';
 import { Breadcrumbs } from '@/shared/ui/Breadcrumbs';
 
