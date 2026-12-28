@@ -1,0 +1,32 @@
+.securityblock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__edit {
+    width: 360px;
+    max-width: 100%;
+  }
+}
+
+@media (width < 1440px) {
+  .securityblock {
+    gap: 12px;
+
+    &__rows {
+      gap: 8px;
+    }
+  }
+}

@@ -1,0 +1,201 @@
+.photoid {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  font-family: var(--text-font-family-2), sans-serif;
+
+  &__wrapper {
+    width: 100%;
+    padding: 20px 16px;
+    background: var(--photoid-bg);
+    box-shadow: 0px 4px 10px #1e4d8f1a;
+    border-radius: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__info {
+    width: 690px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  &__avatar {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  &__id {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__id_text {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--photoid-id-color);
+  }
+
+  &__copy {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--photoid-copy-icon);
+  }
+
+  &__status {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--photoid-status-color);
+  }
+
+  &__settings {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__settings__btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  &__settings__text {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--photoid-settings-text);
+  }
+
+  &__settings__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__settings__svg {
+    width: 24px;
+    height: 24px;
+    color: var(--photoid-settings-icon);
+    transition: transform 1000ms ease;
+    transform-origin: center;
+  }
+
+  &__settings__btn:hover &__settings__svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (width < 1440px) {
+  .photoid {
+    &__wrapper {
+      padding: 12px 16px;
+      border-radius: 20px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &__info {
+      width: 100%;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    &__avatar {
+      --profile-photo-size: 40px;
+      --profile-photo-icon-size: 24px;
+      --profile-photo-caption-display: none;
+
+      width: var(--profile-photo-size);
+      height: var(--profile-photo-size);
+    }
+
+    &__text {
+      min-width: 0;
+      gap: 4px;
+    }
+
+    &__id {
+      min-width: 0;
+      gap: 4px;
+      align-items: flex-start;
+    }
+
+    &__id_text {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    &__copy {
+      min-height: 24px;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -10px -8px;
+      }
+    }
+
+    &__id &__copyTooltip {
+      right: -8px;
+      left: auto;
+      transform: none;
+    }
+
+    &__status {
+      font-family: var(--text-font-family);
+    }
+
+    &__settings {
+      width: 100%;
+    }
+
+    &__settings__btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+      padding: 6px 12px;
+      border: 1px solid var(--color-blue);
+      border-radius: var(--radius-50);
+      background: var(--color-white);
+      box-shadow: var(--shadow-4);
+    }
+
+    &__settings__text,
+    &__settings__svg {
+      color: var(--color-blue);
+    }
+
+    &__settings__text {
+      font: 500 16px/20px var(--text-font-family-2);
+    }
+  }
+}

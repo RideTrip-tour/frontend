@@ -1,0 +1,60 @@
+.modal {
+  --auth-padding: 0 130px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 672px;
+  overflow: hidden;
+}
+
+.viewContent {
+  position: relative;
+  height: var(--auth-view-height);
+}
+
+.animatedText {
+  position: relative;
+  display: block;
+  min-height: 1.2em;
+
+  > span {
+    display: block;
+  }
+}
+
+.submitContent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.confirmHint,
+.consentMobile {
+  display: none;
+}
+
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  .viewContent {
+    height: auto;
+  }
+
+  .viewDescription {
+    margin-bottom: 20px;
+  }
+
+  .confirmHint {
+    display: block;
+  }
+
+  .consentDesktop {
+    display: none;
+  }
+
+  .consentMobile {
+    display: inline;
+  }
+}

@@ -1,0 +1,26 @@
+.root {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 320px);
+  gap: 50px 46px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+@media (max-width: 1023px) {
+  .root {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
