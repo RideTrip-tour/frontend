@@ -12,10 +12,7 @@ import style from './AboutPage.module.scss';
 export default function AboutPage() {
   return (
     <section className={style.root}>
-      <Breadcrumbs
-        className={style.breadcrumbs}
-        items={[{ label: 'Главная', to: '/' }, { label: 'О нас' }]}
-      />
+      <Breadcrumbs items={[{ label: 'Главная', to: '/' }, { label: 'О нас' }]} />
       <header className={style.header}>
         <div className={style.intro}>
           <h1 className={style.title}>Три шага с нами</h1>

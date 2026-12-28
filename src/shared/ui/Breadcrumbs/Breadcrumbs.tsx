@@ -1,7 +1,4 @@
-import { Fragment } from 'react';
 import { Link } from 'react-router';
-
-import { ChevronRightIcon } from '@/assets/icons';
 
 import style from './breadcrumbs.module.scss';
 
@@ -26,33 +23,22 @@ export const Breadcrumbs = ({ items, className = '' }: BreadcrumbsProps) => {
           const isCurrent = index === items.length - 1;
 
           return (
-            <Fragment key={`${label}-${index}`}>
-              <li className={style.breadcrumbs__item}>
-                {to && !isCurrent ? (
-                  <Link
-                    to={to}
-                    className={style.breadcrumbs__link}
-                  >
-                    {label}
-                  </Link>
-                ) : (
-                  <span
-                    className={style.breadcrumbs__current}
-                    aria-current={isCurrent ? 'page' : undefined}
-                  >
-                    {label}
-                  </span>
-                )}
-              </li>
-              {!isCurrent && (
-                <li
-                  className={style.breadcrumbs__separator}
-                  aria-hidden="true"
+            <li
+              className={style.breadcrumbs__item}
+              key={`${label}-${index}`}
+            >
+              {to && !isCurrent ? (
+                <Link
+                  to={to}
+                  className={style.breadcrumbs__link}
                 >
-                  <ChevronRightIcon />
-                </li>
+                  {label}
+                </Link>
+              ) : (
+                <span aria-current={isCurrent ? 'page' : undefined}>{label}</span>
               )}
-            </Fragment>
+              {!isCurrent && <span aria-hidden="true">/</span>}
+            </li>
           );
         })}
       </ol>

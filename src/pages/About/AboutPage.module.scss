@@ -72,51 +72,6 @@
     gap: 16px;
   }
 
-  .breadcrumbs {
-    ol {
-      gap: 2px;
-    }
-
-    a,
-    [aria-current] {
-      font: 600 16px/24px var(--text-font-family-3);
-    }
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--color-blue);
-
-      &::before {
-        width: 7px;
-        height: 7px;
-        margin-inline-start: 7px;
-        border: solid currentColor;
-        border-width: 0 0 2px 2px;
-        transform: rotate(45deg);
-        content: '';
-      }
-    }
-
-    [aria-current],
-    [aria-hidden] {
-      color: var(--color-gray-dark);
-    }
-
-    li[aria-hidden] {
-      width: auto;
-
-      svg {
-        display: none;
-      }
-
-      &::after {
-        content: '/';
-      }
-    }
-  }
-
   .intro {
     gap: 20px;
   }
