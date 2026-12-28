@@ -72,7 +72,7 @@ const directionRows: PreviewRow[] = [
   {
     icon: CalendarIcon,
     title: 'Когда?',
-    detail: '5–10 января',
+    detail: '18.05-28.05',
     status: 'Готово',
     callout: { label: 'Выбирайте даты', placement: 'below' },
   },
@@ -109,7 +109,7 @@ const preferencesRows: PreviewRow[] = [
 
 const itinerary: PreviewItem[] = [
   { icon: MapMarkerIcon, title: 'Шерегеш', detail: 'Россия, Кемеровская обл.' },
-  { icon: CalendarIcon, title: '5–10 января', detail: '5 ночей' },
+  { icon: CalendarIcon, title: '18.05-28.05', detail: '5 ночей' },
   { icon: MountainRoadIcon, title: 'Фрирайд', detail: 'Активность' },
   { icon: SkilLevelIcon, title: 'Новичок', detail: 'Уровень катания' },
 ];
@@ -124,14 +124,17 @@ function PreviewRows({ rows }: { rows: PreviewRow[] }) {
           key={title}
         >
           <span className={style.rowIcon}>
-            <Icon aria-hidden="true" />
+            <Icon
+              aria-hidden="true"
+              viewBox="0 0 54 54"
+            />
           </span>
           <div>
             <p className={style.rowTitle}>{title}</p>
             <p className={style.rowDetail}>{detail}</p>
           </div>
           <span className={style.status}>
-            {status}
+            <span className={style.statusLabel}>{status}</span>
             {status === 'Готово' ? (
               <CheckmarkIcon aria-hidden="true" />
             ) : (
@@ -179,7 +182,10 @@ export function ResultsPreview() {
         <ul className={style.itinerary}>
           {itinerary.map(({ icon: Icon, title, detail }) => (
             <li key={title}>
-              <Icon aria-hidden="true" />
+              <Icon
+                aria-hidden="true"
+                viewBox="0 0 54 54"
+              />
               <span>{title}</span>
               <small>{detail}</small>
             </li>
