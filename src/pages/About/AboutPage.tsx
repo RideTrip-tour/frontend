@@ -1,4 +1,5 @@
 import { TelegramIcon } from '@/assets/icons/about';
+import mountainsImage from '@/assets/images/SnowyMountains.png';
 import { members } from '@/entities/team-member';
 import { Breadcrumbs } from '@/shared/ui/Breadcrumbs';
 
@@ -11,7 +12,10 @@ import style from './AboutPage.module.scss';
 export default function AboutPage() {
   return (
     <section className={style.root}>
-      <Breadcrumbs items={[{ label: 'Главная', to: '/' }, { label: 'О нас' }]} />
+      <Breadcrumbs
+        className={style.breadcrumbs}
+        items={[{ label: 'Главная', to: '/' }, { label: 'О нас' }]}
+      />
       <header className={style.header}>
         <div className={style.intro}>
           <h1 className={style.title}>Три шага с нами</h1>
@@ -21,11 +25,16 @@ export default function AboutPage() {
             неравнодушных людей, чтобы сделать сложное проще. Будем знакомы?
           </p>
         </div>
-        <img
-          className={style.illustration}
-          src={pic}
-          alt=""
-        />
+        <picture className={style.illustration}>
+          <source
+            media="(max-width: 767px)"
+            srcSet={mountainsImage}
+          />
+          <img
+            src={pic}
+            alt=""
+          />
+        </picture>
       </header>
       <TeamGrid members={members} />
       <div className={style.banner}>
